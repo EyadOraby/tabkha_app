@@ -17,10 +17,10 @@ dependencies:
     sdk: flutter
 
   cupertino_icons: ^2.0.0
-  firebase_core: ^3.12.1
+  firebase_core: ^5.2.0
   provider: ^6.0.4
-  firebase_auth: ^5.5.1
-  cloud_firestore: ^5.6.5
+  firebase_auth: ^7.1.0
+  cloud_firestore: ^7.2.0
   flash: ^3.1.1
   flutter_phoenix: ^1.1.1
   riverpod_annotation: ^4.0.8
