@@ -27,7 +27,7 @@ dependencies:
   flutter_riverpod: ^3.5.0
   smooth_page_indicator: ^1.2.1
   hive_ce: ^2.24.0
-  hive_ce_flutter: 2.3.3
+  hive_ce_flutter: 2.6.0
   http: ^1.6.0
   material_ui: ^1.11.1
   cupertino_ui: ^1.1.7
