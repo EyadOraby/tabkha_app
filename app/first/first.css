@@ -1,0 +1,149 @@
+/* The table page's first screen (first.js). Sizes are those of table_order_view.dart and menu_view.dart,
+   and tool/first_screen_test.mjs fails when a row sits elsewhere than in the app. Colours: made.css. */
+@font-face { font-family: Rubik; font-weight: 400; font-display: swap; src: url(../assets/assets/fonts/brand/Rubik-400.ttf); }
+@font-face { font-family: Rubik; font-weight: 500; font-display: swap; src: url(../assets/assets/fonts/brand/Rubik-500.ttf); }
+@font-face { font-family: Rubik; font-weight: 700; font-display: swap; src: url(../assets/assets/fonts/brand/Rubik-700.ttf); }
+/* The phone's own font until Rubik is there, stretched to Rubik's size so that no line moves. */
+@font-face { font-family: Stand-in; src: local(Roboto), local(Arial), local(Helvetica); size-adjust: 105%; ascent-override: 89%; descent-override: 23.8%; line-gap-override: 0%; }
+
+#first:empty { display: none; }
+#first:not(:empty) ~ #splash, #first.soon ~ #splash { display: none; }
+/* The app draws itself underneath, and stays out of sight and out of screen readers until it takes over. */
+#first:not(:empty) ~ :is(flutter-view, flt-announcement-host, flt-semantics-placeholder) { visibility: hidden; }
+
+#first { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink);
+  font: 400 .875rem/1.4 Rubik, Stand-in, system-ui, sans-serif; letter-spacing: .25px; -webkit-text-size-adjust: none; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; --side: 16px; --less: 0px; }
+/* On a computer Flutter makes its fields and buttons 8 pixels smaller. */
+#first.mouse { --less: 8px; }
+#first * { box-sizing: border-box; }
+#first button { all: unset; box-sizing: border-box; cursor: pointer; }
+#first button:focus-visible, #first input:focus-visible { outline: 2px solid var(--herbText); outline-offset: 2px; }
+#first h1, #first h2, #first p, #first ul { margin: 0; padding: 0; }
+#first ul { list-style: none; }
+#first svg { display: block; fill: currentColor; }
+/* Flutter leaves the spaces between Arabic words as they are when it spaces letters. Without this a line can
+   wrap here and not in the app. */
+#first[dir=rtl], #first [dir=rtl] { word-spacing: -.25px; }
+#first [dir=ltr] { word-spacing: 0; }
+#first[dir=rtl] h1 { word-spacing: .7px; }
+#first[dir=rtl] h2 { word-spacing: .2px; }
+#first .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+#first main { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; outline: none; }
+#first main::-webkit-scrollbar { display: none; }
+#first header { padding: 14px var(--side) 22px; color: var(--inkMuted); }
+#first .logo { display: flex; align-items: center; gap: 6px; height: 24px; color: var(--herbText); font: 700 17.28px/1.2 Rubik, Stand-in, sans-serif; letter-spacing: -.8px; margin-bottom: 14px; }
+#first .logo i { width: 35px; height: 24px; background: currentColor; -webkit-mask: url(../assets/assets/images/tabkha_mark.png) 0/100% 100%; mask: url(../assets/assets/images/tabkha_mark.png) 0/100% 100%; }
+#first[dir=rtl] .logo { font-size: 18.72px; letter-spacing: 0; }
+
+#first .spread { display: flex; gap: 3px; height: 148px; border-radius: 16px; overflow: hidden; margin-bottom: 18px; }
+#first .spread > * { flex: 1; min-width: 0; }
+#first .spread .pair { flex: none; display: flex; flex-direction: column; gap: 3px; }
+#first .spread .pair > * { flex: 1; min-height: 0; }
+#first .photo { display: block; background: var(--surface); overflow: hidden; }
+#first .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#first .photo img.off { visibility: hidden; }
+
+#first .who { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; color: var(--ink); }
+#first .mark { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 12.8px; background: var(--strong); color: var(--onStrong); font: 700 35.84px/1 Rubik, Stand-in, sans-serif; letter-spacing: -.2px; direction: ltr; }
+#first h1 { font: 700 1.5625rem/1.15 Rubik, Stand-in, sans-serif; letter-spacing: -.7px; color: var(--ink); }
+#first .who p { font-size: .9375rem; line-height: 1.25; margin-top: 3px; }
+#first .code b { font-weight: 500; color: var(--ink); letter-spacing: 1.5px; line-height: 1.25; }
+#first header p + p { margin-top: 6px; }
+#first .panel { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 16px; }
+#first .closed { display: flex; align-items: center; gap: 10px; margin-top: 14px; color: var(--ink); }
+#first .closed svg { flex: none; color: var(--tomato); }
+
+/* Without the table's code: the menu to read, and a field for the code. */
+#first .ask { padding-bottom: 28px; }
+#first .ask .logo { margin-bottom: 18px; }
+#first .ask h1 { font-size: 1.875rem; line-height: 1.1; letter-spacing: -.8px; }
+#first .ask h2 { padding: 18px 0 4px; }
+#first form { max-width: 420px; margin-top: 14px; }
+#first .field { display: block; position: relative; }
+#first .field span { position: absolute; inset-inline-start: 20px; top: 50%; transform: translateY(-50%); font-size: 1rem; line-height: 1.33; transition: all .15s; }
+#first .field:focus-within span, #first .field:has(input:not(:placeholder-shown)) span { top: 0; font-size: .75rem; color: var(--herbText); }
+#first .field input { display: block; width: 100%; height: calc(57px - var(--less)); padding: 0 16px; border: 0; border-radius: 12px; background: var(--surface); color: var(--ink); font: 700 1.5rem/1.2 Rubik, Stand-in, sans-serif; letter-spacing: 6px; text-align: center; text-transform: uppercase; direction: ltr; }
+#first .problem:empty { display: none; }
+#first .problem { margin-top: 8px; font-weight: 500; line-height: 1.25; color: var(--tomatoText); }
+#first .go { display: grid; place-items: center; width: 100%; height: calc(50px - var(--less)); margin-top: 10px; border-radius: 12px; background: var(--herb); color: #fff; font-weight: 500; font-size: .9375rem; letter-spacing: 0; }
+
+#first nav { position: sticky; top: 0; z-index: 2; display: flex; height: max(52px, calc(18px + 1.3125rem)); padding-inline: max(4px, calc(var(--side) - 12px)) max(0px, calc(var(--side) - 12px)); background: var(--canvas); border-bottom: 1px solid var(--line); }
+#first nav > button { flex: none; width: calc(48px - var(--less)); display: grid; place-items: center; }
+#first nav > button[disabled] { opacity: .38; cursor: default; }
+#first nav div { flex: 1; display: flex; overflow: auto hidden; scrollbar-width: none; touch-action: pan-x; }
+#first nav div::-webkit-scrollbar { display: none; }
+#first nav div button { flex: none; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 12px 15.5px; font-weight: 500; font-size: .90625rem; line-height: normal; color: var(--inkMuted); letter-spacing: .25px; white-space: nowrap; }
+#first nav div button::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 2.5px; border-radius: 2px; background: var(--ink); transform: translateX(-50%); transition: width .22s ease-out; }
+#first nav [aria-current=true] { color: var(--ink) !important; }
+#first nav [aria-current=true]::after { width: 28px !important; }
+
+#first section { padding-inline: var(--side); }
+#first h2 { font: 700 1.1875rem/1.2 Rubik, Stand-in, sans-serif; letter-spacing: -.2px; color: var(--ink); padding: 28px 0 12px; }
+#first .dish { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+#first .dish.pic { align-items: flex-start; padding: 14px 0; }
+#first .dish.gone > * { opacity: .45; }
+#first .dish > .open { flex: 1; min-width: 0; }
+#first .dish > .open::after { content: ''; position: absolute; inset: 0; }
+#first .dish .name { font-weight: 500; font-size: .96875rem; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+#first .dish .about { margin-top: 4px; font-size: .84375rem; color: var(--inkMuted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+#first [dir=ltr] .about, #first[dir=ltr] .about { text-align: left; }
+#first [dir=rtl] .about, #first[dir=rtl] .about { text-align: right; }
+#first .dish .price { display: block; margin-top: 6px; font-weight: 500; font-size: .90625rem; line-height: 1.25; }
+#first .dish.pic .price { margin-top: 8px; }
+#first .dish .photo { width: 104px; height: 104px; border-radius: 12px; }
+#first .dish .at { position: relative; flex: none; }
+#first .dish .control { position: relative; z-index: 1; display: flex; align-items: center; font-weight: 500; line-height: 1.25; }
+#first .dish .photo + .control { position: absolute; inset-inline-end: 0; bottom: 0; }
+#first .control::before { content: ''; position: absolute; inset: 6px; border-radius: 18px; background: var(--control); box-shadow: 0 1px 4px #0003; }
+#first .dish:not(.pic) .control::before, #first .control.some::before { box-shadow: none; border: 1px solid var(--line); }
+#first .control > * { position: relative; }
+#first .control button { display: grid; place-items: center; width: 48px; height: 48px; }
+
+#first aside { padding-inline: var(--side); color: var(--ink); }
+#first aside:empty { display: none; }
+#first aside li, #first .order p { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+#first .note { display: block; margin-top: 12px; }
+#first .note input { width: 100%; height: calc(52px - var(--less) / 2); border: 0; border-radius: 12px; padding: 14px 16px; background: var(--surface); color: var(--ink); font: 400 1rem/1.4 Rubik, Stand-in, sans-serif; }
+#first .note input::placeholder { color: var(--inkMuted); opacity: 1; }
+#first .note small { display: block; height: 20px; padding: 4px 20px 0; font-size: .75rem; line-height: 1.33; letter-spacing: .4px; text-align: end; color: var(--inkMuted); }
+#first .order { margin-bottom: 10px; color: var(--ink); }
+#first .order p b { font-weight: 700; }
+#first .order p + p { display: block; margin-bottom: 4px; }
+#first .order small { font-size: .78125rem; color: var(--inkMuted); }
+#first .tag { padding: 3px 8px; border-radius: 6px; font-weight: 500; font-size: .75rem; line-height: normal; background: color-mix(in srgb, currentColor var(--tagTint), transparent); }
+#first .end { height: 120px; }
+#first .ask ~ .end { height: 40px; }
+
+#first footer { padding: 8px 18px 12px; }
+#first footer:empty { display: none; }
+#first .send { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 724px; height: 56px; margin: auto; padding: 0 24px; border-radius: 18px; background: var(--herb); color: #fff; font-weight: 500; font-size: .9375rem; letter-spacing: 0; }
+#first .send[disabled] { opacity: .6; cursor: default; }
+#first .send b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #0000003d; font-weight: 500; font-size: .8125rem; }
+#first .send span { flex: 1; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#first .trouble { max-width: 724px; margin: 4px auto 12px; font-weight: 500; color: var(--tomatoText); }
+#first .spin { width: 20px; height: 20px; border: 2.5px solid currentColor; border-inline-start-color: transparent; border-radius: 50%; animation: first-spin 1s linear infinite; }
+@keyframes first-spin { to { transform: rotate(1turn); } }
+
+#first dialog { position: fixed; inset: auto 0 0; width: 100%; max-width: 560px; max-height: 100%; margin: 0 auto; padding: 0; border: 0; overflow: auto; border-radius: 24px 24px 0 0; background: var(--panel); color: var(--ink); }
+#first dialog::backdrop { background: #0000008a; }
+#first dialog .photo { height: 240px; }
+#first dialog > div { padding: 18px 20px 16px; }
+#first dialog h2 { padding: 0; font-size: 1.375rem; letter-spacing: -.4px; }
+#first dialog .about { margin-top: 6px; font-size: .90625rem; line-height: 1.45; color: var(--inkMuted); }
+#first dialog .price { margin-top: 10px; font-weight: 500; font-size: 1.0625rem; line-height: 1.25; }
+#first dialog .put { display: flex; gap: 12px; margin-top: 18px; align-items: center; }
+#first dialog .count { display: flex; align-items: center; height: 44px; border: 1px solid var(--line); border-radius: 22px; font-weight: 500; }
+#first dialog .count button { display: grid; place-items: center; width: 48px; height: 44px; }
+#first dialog .count [disabled] { opacity: .38; }
+#first dialog .go { flex: 1; margin: 0; height: 52px; }
+
+@media (min-width: 700px) { #first { --side: 32px; } }
+@media (min-width: 801px) { #first { --side: calc(50vw - 380px); } }
+@media (min-width: 720px) {
+  #first .spread { height: 220px; }
+  #first .mark { width: 72px; height: 72px; border-radius: 14.4px; font-size: 40.32px; }
+  #first h1 { font-size: 2rem; }
+  #first .ask h1 { font-size: 2.5rem; }
+}
+@media (min-width: 784px) { #first .dishes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; } }

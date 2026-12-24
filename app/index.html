@@ -1,0 +1,620 @@
+<!DOCTYPE html><html><head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/tabkha_app/app/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="The Food Hall">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>The Food Hall</title>
+  <link rel="manifest" href="manifest.json">
+  
+  
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Light, dark or automatic, before anything is drawn, so a dark page never
+    // opens white. The app reads and changes the choice through this
+    // (lib/Services/page_appearance_web.dart), and the landing page keeps it
+    // under the same name.
+    var foodHallTheme = (function () {
+      var KEY = 'food-hall-theme', page = document.documentElement;
+      var device = matchMedia('(prefers-color-scheme: dark)');
+      var choice = null;
+      try { choice = localStorage.getItem(KEY); } catch (e) {}
+      function show() {
+        var dark = choice === 'dark' || (choice !== 'light' && device.matches);
+        page.dataset.theme = dark ? 'dark' : 'light';
+        // The browser's own bar. Flutter takes this tag over once it runs.
+        var bar = document.getElementById('flutterweb-theme');
+        if (dark && !bar) {
+          bar = document.createElement('meta');
+          bar.id = 'flutterweb-theme';
+          bar.name = 'theme-color';
+          bar.content = '#121513';
+          document.head.appendChild(bar);
+        }
+      }
+      var theme = {
+        saved: function () { return choice; },
+        choose: function (now) {
+          choice = now;
+          try { localStorage.setItem(KEY, now); } catch (e) {}
+          show();
+        },
+        changed: null
+      };
+      device.addEventListener('change', show);
+      addEventListener('storage', function (e) {
+        if (e.key !== KEY) return;
+        choice = e.newValue;
+        show();
+        if (theme.changed) theme.changed(choice);
+      });
+      show();
+      return theme;
+    })();
+  </script>
+  <style id="splash-screen-style">
+    html {
+      height: 100%;
+      color-scheme: light;
+    }
+
+    html[data-theme=dark] {
+      color-scheme: dark;
+    }
+
+    html[data-theme=dark] body {
+      background-color: #121513;
+    }
+
+    /* The pot, in the green made for the page it's on. */
+    html[data-theme=dark] #splash .day,
+    html:not([data-theme=dark]) #splash .night {
+      display: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100%;
+      background-color: #FFFFFF;
+          background-size: 100% 100%;
+    }
+
+    .center {
+      margin: 0;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      -ms-transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%);
+    }
+
+    .contain {
+      display:block;
+      width:100%; height:100%;
+      object-fit: contain;
+    }
+
+    .stretch {
+      display:block;
+      width:100%; height:100%;
+    }
+
+    .cover {
+      display:block;
+      width:100%; height:100%;
+      object-fit: cover;
+    }
+
+    .bottom {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      -ms-transform: translate(-50%, 0);
+      transform: translate(-50%, 0);
+    }
+
+    .bottomLeft {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+    }
+
+    .bottomRight {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+    }
+  </style>
+  <style>#first { --herb: #0b7a45; --tagTint: 12%; --canvas: #ffffff; --panel: #ffffff; --surface: #f3f4f2; --line: #e4e7e4; --ink: #131614; --inkMuted: #646c67; --strong: #131614; --onStrong: #ffffff; --control: #ffffff; --herbText: #0b7a45; --tomato: #e5482a; --tomatoText: #b5321a; --amberText: #8a5a00; --brickText: #9a3412; --tealText: #0b5f75; }html[data-theme=dark] #first { --tagTint: 16%; --canvas: #121513; --panel: #1b1f1d; --surface: #262b28; --line: #313733; --ink: #eef1ee; --inkMuted: #a4ada7; --strong: #eef1ee; --onStrong: #131614; --control: #262b28; --herbText: #5cc08c; --tomato: #f2775c; --tomatoText: #ff9a82; --amberText: #f0b54a; --brickText: #f39a66; --tealText: #62c3d9; }</style>
+  <style>@font-face { font-family: Rubik; font-weight: 400; font-display: swap; src: url(assets/assets/fonts/brand/Rubik-400.woff2); }@font-face { font-family: Rubik; font-weight: 500; font-display: swap; src: url(assets/assets/fonts/brand/Rubik-500.woff2); }@font-face { font-family: Rubik; font-weight: 700; font-display: swap; src: url(assets/assets/fonts/brand/Rubik-700.woff2); }@font-face { font-family: Stand-in; src: local(Roboto), local(Arial), local(Helvetica); size-adjust: 105%; ascent-override: 89%; descent-override: 23.8%; line-gap-override: 0%; }#first:empty { display: none; }#first:not(:empty) ~ #splash, #first.soon ~ #splash { display: none; }#first:not(:empty) ~ :is(flutter-view, flt-announcement-host, flt-semantics-placeholder) { visibility: hidden; }#first { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink);font: 400 .875rem/1.4 Rubik, Stand-in, system-ui, sans-serif; letter-spacing: .25px; -webkit-text-size-adjust: none; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; --side: 16px; --less: 0px; }#first.mouse { --less: 8px; }#first * { box-sizing: border-box; }#first button { all: unset; box-sizing: border-box; cursor: pointer; }#first button:focus-visible, #first input:focus-visible { outline: 2px solid var(--herbText); outline-offset: 2px; }#first h1, #first h2, #first p, #first ul { margin: 0; padding: 0; }#first ul { list-style: none; }#first svg { display: block; fill: currentColor; }#first[dir=rtl], #first [dir=rtl] { word-spacing: -.25px; }#first [dir=ltr] { word-spacing: 0; }#first[dir=rtl] h1 { word-spacing: .7px; }#first[dir=rtl] h2 { word-spacing: .2px; }#first .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }#first main { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; outline: none; }#first main::-webkit-scrollbar { display: none; }#first header { padding: 14px var(--side) 22px; color: var(--inkMuted); }#first .logo { display: flex; align-items: center; gap: 6px; height: 24px; color: var(--herbText); font: 700 17.28px/1.2 Rubik, Stand-in, sans-serif; letter-spacing: -.8px; margin-bottom: 14px; }#first .logo i { width: 35px; height: 24px; background: currentColor; -webkit-mask: url(assets/assets/images/tabkha_mark.png) 0/100% 100%; mask: url(assets/assets/images/tabkha_mark.png) 0/100% 100%; }#first[dir=rtl] .logo { font-size: 18.72px; letter-spacing: 0; }#first .spread { display: flex; gap: 3px; height: 148px; border-radius: 16px; overflow: hidden; margin-bottom: 18px; }#first .spread > * { flex: 1; min-width: 0; }#first .spread .pair { flex: none; display: flex; flex-direction: column; gap: 3px; }#first .spread .pair > * { flex: 1; min-height: 0; }#first .photo { display: block; background: var(--surface); overflow: hidden; }#first .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }#first .photo img.off { visibility: hidden; }#first .who { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; color: var(--ink); }#first .mark { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 12.8px; background: var(--strong); color: var(--onStrong); font: 700 35.84px/1 Rubik, Stand-in, sans-serif; letter-spacing: -.2px; direction: ltr; }#first h1 { font: 700 1.5625rem/1.15 Rubik, Stand-in, sans-serif; letter-spacing: -.7px; color: var(--ink); }#first .who p { font-size: .9375rem; line-height: 1.25; margin-top: 3px; }#first .code b { font-weight: 500; color: var(--ink); letter-spacing: 1.5px; line-height: 1.25; }#first header p + p { margin-top: 6px; }#first .panel { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 16px; }#first .closed { display: flex; align-items: center; gap: 10px; margin-top: 14px; color: var(--ink); }#first .closed svg { flex: none; color: var(--tomato); }#first .ask { padding-bottom: 28px; }#first .ask .logo { margin-bottom: 18px; }#first .ask h1 { font-size: 1.875rem; line-height: 1.1; letter-spacing: -.8px; }#first .ask h2 { padding: 18px 0 4px; }#first form { max-width: 420px; margin-top: 14px; }#first .field { display: block; position: relative; }#first .field span { position: absolute; inset-inline-start: 20px; top: 50%; transform: translateY(-50%); font-size: 1rem; line-height: 1.33; transition: all .15s; }#first .field:focus-within span, #first .field:has(input:not(:placeholder-shown)) span { top: 0; font-size: .75rem; color: var(--herbText); }#first .field input { display: block; width: 100%; height: calc(57px - var(--less)); padding: 0 16px; border: 0; border-radius: 12px; background: var(--surface); color: var(--ink); font: 700 1.5rem/1.2 Rubik, Stand-in, sans-serif; letter-spacing: 6px; text-align: center; text-transform: uppercase; direction: ltr; }#first .problem:empty { display: none; }#first .problem { margin-top: 8px; font-weight: 500; line-height: 1.25; color: var(--tomatoText); }#first .go { display: grid; place-items: center; width: 100%; height: calc(50px - var(--less)); margin-top: 10px; border-radius: 12px; background: var(--herb); color: #fff; font-weight: 500; font-size: .9375rem; letter-spacing: 0; }#first nav { position: sticky; top: 0; z-index: 2; display: flex; height: max(52px, calc(18px + 1.3125rem)); padding-inline: max(4px, calc(var(--side) - 12px)) max(0px, calc(var(--side) - 12px)); background: var(--canvas); border-bottom: 1px solid var(--line); }#first nav > button { flex: none; width: calc(48px - var(--less)); display: grid; place-items: center; }#first nav > button[disabled] { opacity: .38; cursor: default; }#first nav div { flex: 1; display: flex; overflow: auto hidden; scrollbar-width: none; touch-action: pan-x; }#first nav div::-webkit-scrollbar { display: none; }#first nav div button { flex: none; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 12px 15.5px; font-weight: 500; font-size: .90625rem; line-height: normal; color: var(--inkMuted); letter-spacing: .25px; white-space: nowrap; }#first nav div button::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 2.5px; border-radius: 2px; background: var(--ink); transform: translateX(-50%); transition: width .22s ease-out; }#first nav [aria-current=true] { color: var(--ink) !important; }#first nav [aria-current=true]::after { width: 28px !important; }#first section { padding-inline: var(--side); }#first h2 { font: 700 1.1875rem/1.2 Rubik, Stand-in, sans-serif; letter-spacing: -.2px; color: var(--ink); padding: 28px 0 12px; }#first .dish { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }#first .dish.pic { align-items: flex-start; padding: 14px 0; }#first .dish.gone > * { opacity: .45; }#first .dish > .open { flex: 1; min-width: 0; }#first .dish > .open::after { content: ''; position: absolute; inset: 0; }#first .dish .name { font-weight: 500; font-size: .96875rem; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }#first .dish .about { margin-top: 4px; font-size: .84375rem; color: var(--inkMuted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }#first [dir=ltr] .about, #first[dir=ltr] .about { text-align: left; }#first [dir=rtl] .about, #first[dir=rtl] .about { text-align: right; }#first .dish .price { display: block; margin-top: 6px; font-weight: 500; font-size: .90625rem; line-height: 1.25; }#first .dish.pic .price { margin-top: 8px; }#first .dish .photo { width: 104px; height: 104px; border-radius: 12px; }#first .dish .at { position: relative; flex: none; }#first .dish .control { position: relative; z-index: 1; display: flex; align-items: center; font-weight: 500; line-height: 1.25; }#first .dish .photo + .control { position: absolute; inset-inline-end: 0; bottom: 0; }#first .control::before { content: ''; position: absolute; inset: 6px; border-radius: 18px; background: var(--control); box-shadow: 0 1px 4px #0003; }#first .dish:not(.pic) .control::before, #first .control.some::before { box-shadow: none; border: 1px solid var(--line); }#first .control > * { position: relative; }#first .control button { display: grid; place-items: center; width: 48px; height: 48px; }#first aside { padding-inline: var(--side); color: var(--ink); }#first aside:empty { display: none; }#first aside li, #first .order p { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; }#first .note { display: block; margin-top: 12px; }#first .note input { width: 100%; height: calc(52px - var(--less) / 2); border: 0; border-radius: 12px; padding: 14px 16px; background: var(--surface); color: var(--ink); font: 400 1rem/1.4 Rubik, Stand-in, sans-serif; }#first .note input::placeholder { color: var(--inkMuted); opacity: 1; }#first .note small { display: block; height: 20px; padding: 4px 20px 0; font-size: .75rem; line-height: 1.33; letter-spacing: .4px; text-align: end; color: var(--inkMuted); }#first .order { margin-bottom: 10px; color: var(--ink); }#first .order p b { font-weight: 700; }#first .order p + p { display: block; margin-bottom: 4px; }#first .order small { font-size: .78125rem; color: var(--inkMuted); }#first .tag { padding: 3px 8px; border-radius: 6px; font-weight: 500; font-size: .75rem; line-height: normal; background: color-mix(in srgb, currentColor var(--tagTint), transparent); }#first .end { height: 120px; }#first .ask ~ .end { height: 40px; }#first footer { padding: 8px 18px 12px; }#first footer:empty { display: none; }#first .send { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 724px; height: 56px; margin: auto; padding: 0 24px; border-radius: 18px; background: var(--herb); color: #fff; font-weight: 500; font-size: .9375rem; letter-spacing: 0; }#first .send[disabled] { opacity: .6; cursor: default; }#first .send b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #0000003d; font-weight: 500; font-size: .8125rem; }#first .send span { flex: 1; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }#first .trouble { max-width: 724px; margin: 4px auto 12px; font-weight: 500; color: var(--tomatoText); }#first .spin { width: 20px; height: 20px; border: 2.5px solid currentColor; border-inline-start-color: transparent; border-radius: 50%; animation: first-spin 1s linear infinite; }@keyframes first-spin { to { transform: rotate(1turn); } }#first dialog { position: fixed; inset: auto 0 0; width: 100%; max-width: 560px; max-height: 100%; margin: 0 auto; padding: 0; border: 0; overflow: auto; border-radius: 24px 24px 0 0; background: var(--panel); color: var(--ink); }#first dialog::backdrop { background: #0000008a; }#first dialog .photo { height: 240px; }#first dialog > div { padding: 18px 20px 16px; }#first dialog h2 { padding: 0; font-size: 1.375rem; letter-spacing: -.4px; }#first dialog .about { margin-top: 6px; font-size: .90625rem; line-height: 1.45; color: var(--inkMuted); }#first dialog .price { margin-top: 10px; font-weight: 500; font-size: 1.0625rem; line-height: 1.25; }#first dialog .put { display: flex; gap: 12px; margin-top: 18px; align-items: center; }#first dialog .count { display: flex; align-items: center; height: 44px; border: 1px solid var(--line); border-radius: 22px; font-weight: 500; }#first dialog .count button { display: grid; place-items: center; width: 48px; height: 44px; }#first dialog .count [disabled] { opacity: .38; }#first dialog .go { flex: 1; margin: 0; height: 52px; }@media (min-width: 700px) { #first { --side: 32px; } }@media (min-width: 801px) { #first { --side: calc(50vw - 380px); } }@media (min-width: 720px) {#first .spread { height: 220px; }#first .mark { width: 72px; height: 72px; border-radius: 14.4px; font-size: 40.32px; }#first h1 { font-size: 2rem; }#first .ask h1 { font-size: 2.5rem; }}@media (min-width: 784px) { #first .dishes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; } }</style>
+  <script id="splash-screen-script">
+    function removeSplashFromWeb() {
+      document.getElementById("splash")?.remove();
+      document.getElementById("splash-branding")?.remove();
+      document.body.style.background = "transparent";
+    }
+  </script>
+</head>
+<body>
+  <!-- The menu, for a guest at a table, until the app is here (first/first.js). -->
+  <div id="first"></div>
+  
+  <script>window.foodHallMade = {"words":{"A code is six letters and numbers.":"يتكون الكود من ستة أحرف إنجليزية وأرقام.","Add":"إضافة","Desserts":"حلويات","Drinks":"مشروبات","Each seating has its own code. Ask the staff for the new one and type it here.":"لكل جلسة كودها الخاص. اطلب الكود الجديد من فريق الخدمة واكتبه هنا.","Koshary El Tahrir":"كشري التحرير","Mains":"الأطباق الرئيسية","Not accepted":"لم يُقبل","Note for the kitchen":"ملاحظة للمطبخ","One less":"تقليل واحد","One more":"إضافة واحد","Open my table":"افتح طاولتي","Order from your table. Nothing to install, and you pay at the table when you leave.":"اطلب من طاولتك. بدون تطبيق، وتدفع على الطاولة عند المغادرة.","Popular":"الأكثر طلبًا","Preparing":"قيد التحضير","Ready":"جاهز","Search this menu":"ابحث في القائمة","Send to the kitchen":"أرسل للمطبخ","Sending…":"جارٍ الإرسال…","Served":"تم التقديم","Sides & more":"أطباق جانبية والمزيد","Sold out today":"نفد اليوم","That code is for another table. Check it with the staff.":"هذا الكود لطاولة أخرى. تأكد منه مع فريق الخدمة.","That isn't this table's code. Check it with the staff.":"هذا ليس كود هذه الطاولة. تأكد منه مع فريق الخدمة.","The Food Hall":"ساحة الطعام","The kitchen isn't taking orders right now. Please ask the staff.":"المطبخ لا يستقبل طلبات الآن. من فضلك اسأل فريق الخدمة.","The staff give it to you when you sit down. Each seating has its own, so only your table can order and see its orders.":"يعطيك فريق الخدمة الكود عند جلوسك. لكل جلسة كودها الخاص، فلا يطلب أو يرى الطلبات إلا من يجلس على طاولتك.","This table code has changed":"تغيّر كود هذه الطاولة","Type your table's code to order":"اكتب كود طاولتك لتطلب","Waiting for the kitchen":"في انتظار المطبخ","Your basket":"سلتك","Your order wasn't sent, because there's no connection. Your basket is still here: try again in a moment.":"لم يُرسل طلبك لعدم وجود اتصال. سلتك محفوظة كما هي، فحاول مرة أخرى بعد قليل.","Your table opens as soon as you're back online.":"ستفتح صفحة طاولتك بمجرد عودة الإنترنت.","Your table's code":"كود طاولتك","Your table's code, for everyone sitting with you:":"كود طاولتك، لكل من يجلس معك:","Your table's orders":"طلبات طاولتك","in your basket":"في سلتك","seats":"مقاعد"},"dishes":{"r1-m0":{"Egyptian Fatteh":"فتة مصرية باللحم","Crisp bread, rice and tender beef layered with garlic vinegar tomato sauce.":"عيش محمص وأرز ولحم طري بصلصة الطماطم والثوم والخل."},"r1-m1":{"Feteer Meshaltet":"فطير مشلتت","Flaky layered pastry baked with ghee, served with honey and old cheese.":"طبقات رقيقة هشة مخبوزة بالسمن، مع العسل والجبنة القديمة."},"r1-m2":{"Ful Medames":"فول مدمس","Slow-cooked fava beans with cumin, olive oil and lemon, served with baladi bread.":"فول مطبوخ على نار هادئة بالكمون وزيت الزيتون والليمون، مع عيش بلدي."},"r1-m3":{"Koshari":"كشري","Rice, lentils, pasta and chickpeas with spicy tomato sauce and crispy onions.":"أرز وعدس ومكرونة وحمص مع صلصة طماطم حارة وبصل مقرمش."},"r1-m4":{"Mulukhiyah":"ملوخية","Jute-leaf stew with garlic and coriander, served with rice and chicken.":"ملوخية خضراء بالثوم والكزبرة، مع أرز وفراخ."},"r1-m5":{"Shakshuka":"شكشوكة","Eggs poached in a spiced tomato and pepper sauce, with bread for dipping.":"بيض مطبوخ في صلصة طماطم وفلفل بالبهارات، مع عيش للتغميس."},"r1-m6":{"Shawarma":"شاورما","Marinated chicken shawarma wrapped with garlic toum, pickles and fries.":"شاورما فراخ متبلة ملفوفة مع التومية والمخلل والبطاطس."},"r1-m7":{"Tamiya":"طعمية","Egyptian falafel made with fava beans and fresh herbs, fried to order.":"طعمية مصرية من الفول والخضرة الطازجة، نقليها وقت الطلب."},"r1-d0":{"Karkade":"كركديه","Chilled hibiscus with a little sugar.":"كركديه مثلج بقليل من السكر."},"r1-d1":{"Fresh sugarcane juice":"عصير قصب طازج","Pressed to order.":"نعصره وقت الطلب."},"r1-d2":{"Mint tea":"شاي بالنعناع","Black tea with fresh mint, in a glass.":"شاي أسود بالنعناع الطازج، في كوب زجاج."},"r1-d3":{"Lemon and mint":"ليمون بالنعناع","Fresh lemon blended with mint and ice.":"ليمون طازج مضروب مع النعناع والثلج."},"r1-s0":{"Roz bel laban":"أرز باللبن","Rice pudding with milk and vanilla, served cold.":"أرز مطبوخ باللبن والفانيليا، يُقدَّم باردًا."},"r1-s1":{"Om Ali":"أم علي","Baked puff pastry with milk, nuts and raisins.":"رقائق عجين مورقة في الفرن باللبن والمكسرات والزبيب."},"r1-s2":{"Basbousa":"بسبوسة","Semolina cake soaked in syrup.":"كيكة سميد مسقية بالشربات."}},"statuses":{"waiting":["Waiting for the kitchen","amberText"],"preparing":["Preparing","brickText"],"ready":["Ready","tealText"],"served":["Served","herbText"],"rejected":["Not accepted","tomatoText"]},"seed":{"restaurants":[{"id":"r1","name":"Koshary El Tahrir","cuisine":"Egyptian","image":"https://www.themealdb.com/images/media/meals/4er7mj1598733193.jpg","deliveryMinutes":25,"deliveryFee":10.0,"area":"Downtown","isOpen":true,"status":"approved"}],"menu":[{"id":"r1-m0","restaurantId":"r1","name":"Egyptian Fatteh","description":"Crisp bread, rice and tender beef layered with garlic vinegar tomato sauce.","price":160.0,"image":"https://www.themealdb.com/images/media/meals/rlwcc51598734603.jpg/medium","section":"Popular","available":true},{"id":"r1-m1","restaurantId":"r1","name":"Feteer Meshaltet","description":"Flaky layered pastry baked with ghee, served with honey and old cheese.","price":95.0,"image":"https://www.themealdb.com/images/media/meals/9f4z6v1598734293.jpg/medium","section":"Popular","available":true},{"id":"r1-m2","restaurantId":"r1","name":"Ful Medames","description":"Slow-cooked fava beans with cumin, olive oil and lemon, served with baladi bread.","price":185.0,"image":"https://www.themealdb.com/images/media/meals/lvn2d51598732465.jpg/medium","section":"Popular","available":true},{"id":"r1-m3","restaurantId":"r1","name":"Koshari","description":"Rice, lentils, pasta and chickpeas with spicy tomato sauce and crispy onions.","price":65.0,"image":"https://www.themealdb.com/images/media/meals/4er7mj1598733193.jpg/medium","section":"Mains","available":true},{"id":"r1-m4","restaurantId":"r1","name":"Mulukhiyah","description":"Jute-leaf stew with garlic and coriander, served with rice and chicken.","price":85.0,"image":"https://www.themealdb.com/images/media/meals/x372ug1598733932.jpg/medium","section":"Mains","available":true},{"id":"r1-m5","restaurantId":"r1","name":"Shakshuka","description":"Eggs poached in a spiced tomato and pepper sauce, with bread for dipping.","price":240.0,"image":"https://www.themealdb.com/images/media/meals/g373701551450225.jpg/medium","section":"Mains","available":true},{"id":"r1-m6","restaurantId":"r1","name":"Shawarma","description":"Marinated chicken shawarma wrapped with garlic toum, pickles and fries.","price":85.0,"image":"https://www.themealdb.com/images/media/meals/kcv6hj1598733479.jpg/medium","section":"Sides & more","available":true},{"id":"r1-m7","restaurantId":"r1","name":"Tamiya","description":"Egyptian falafel made with fava beans and fresh herbs, fried to order.","price":160.0,"image":"https://www.themealdb.com/images/media/meals/n3xxd91598732796.jpg/medium","section":"Sides & more","available":true},{"id":"r1-d0","restaurantId":"r1","name":"Karkade","description":"Chilled hibiscus with a little sugar.","price":35.0,"image":"","section":"Drinks","available":true},{"id":"r1-d1","restaurantId":"r1","name":"Fresh sugarcane juice","description":"Pressed to order.","price":30.0,"image":"","section":"Drinks","available":true},{"id":"r1-d2","restaurantId":"r1","name":"Mint tea","description":"Black tea with fresh mint, in a glass.","price":20.0,"image":"","section":"Drinks","available":true},{"id":"r1-d3","restaurantId":"r1","name":"Lemon and mint","description":"Fresh lemon blended with mint and ice.","price":40.0,"image":"","section":"Drinks","available":true},{"id":"r1-s0","restaurantId":"r1","name":"Roz bel laban","description":"Rice pudding with milk and vanilla, served cold.","price":45.0,"image":"","section":"Desserts","available":true},{"id":"r1-s1","restaurantId":"r1","name":"Om Ali","description":"Baked puff pastry with milk, nuts and raisins.","price":70.0,"image":"","section":"Desserts","available":true},{"id":"r1-s2","restaurantId":"r1","name":"Basbousa","description":"Semolina cake soaked in syrup.","price":40.0,"image":"","section":"Desserts","available":true}],"tables":[{"id":"r1-t1","restaurantId":"r1","label":"Table 1","seats":4,"code":"K7Q2MD"},{"id":"r1-t2","restaurantId":"r1","label":"Table 2","seats":4,"code":"P3X9TA"},{"id":"r1-t3","restaurantId":"r1","label":"Table 3","seats":4,"code":"H4N8RW"},{"id":"r1-t4","restaurantId":"r1","label":"Table 4","seats":4,"code":"B2V6JC"},{"id":"r1-t5","restaurantId":"r1","label":"Table 5","seats":6,"code":"M9F3HE"},{"id":"r1-t6","restaurantId":"r1","label":"Table 6","seats":6,"code":"Y5D7GU"}],"tableOrders":[{"id":"DN-5101","restaurantId":"r1","tableId":"r1-t2","tableLabel":"Table 2","seating":"P3X9TA","lines":[{"itemId":"r1-m0","name":"Egyptian Fatteh","price":160.0,"quantity":2},{"itemId":"r1-m1","name":"Feteer Meshaltet","price":95.0,"quantity":1}],"status":"preparing","createdAt":"2025-12-31T23:51:00.000Z"},{"id":"DN-5102","restaurantId":"r1","tableId":"r1-t5","tableLabel":"Table 5","seating":"M9F3HE","lines":[{"itemId":"r1-m1","name":"Feteer Meshaltet","price":95.0,"quantity":2}],"status":"waiting","createdAt":"2025-12-31T23:58:00.000Z","note":"One without onions, please"}]},"project":"the-food-hall-eg","key":"AIzaSyALDVyetEomNH1fu_fBO6gXuLQ_Pz0md84"};
+</script>
+  <script>(() => {
+const made = window.foodHallMade;
+const root = document.getElementById('first');
+const link = new URLSearchParams(location.search);
+if (!made || !root || link.get('screen') !== 'table') return;
+const rid = link.get('r'), printed = link.get('t'), linkCode = link.get('code') ?? '';
+const live = rid !== null && !/^r\d+$/.test(rid);
+root.classList.toggle('soon', !live);
+const device = navigator.platform;
+const phone = /^mac/i.test(device) ? navigator.maxTouchPoints > 2 : /iphone|ipad|ipod/i.test(device) || /android/i.test(navigator.userAgent);
+root.classList.toggle('mouse', !phone);
+const clean = (code) => code.trim().toUpperCase();
+let ar, view, sheet, touching = 0, moved = 0, changes = 0, search = false, sending = false, trouble = false, late;
+let typed = null, opening = false, waiting = false;
+let broken = false, gone = false;
+const basket = new Map();
+let note = '';
+const t = (en) => (ar ? (made.words[en] ?? en) : en);
+const dish = (item, text) => (ar ? (made.dishes[item.id]?.[text] ?? text) : text);
+const hasArabic = (text) => /[\u0600-\u06FF]/.test(text);
+const safe = (text) => String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const egp = (v) => `EGP ${(Number.isInteger(v) ? String(v) : v.toFixed(2)).replace(/\B(?=(\d{3})+(\.|$))/g, ',')}`;
+const times = (n, name) =>
+ar ? `${hasArabic(name) ? '\u2067' : '\u2066'}${n}× ${name}\u2069` : `${n}× ${hasArabic(name) ? `\u2067${name}\u2069` : name}`;
+const tableName = (label) => (ar ? label.replace(/^Table (\d+)$/, 'طاولة $1') : label);
+const icon = (size, path) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+const plus = 'M18 13h-5v5q0 1-1 1t-1-1v-5H6q-1 0-1-1t1-1h5V6q0-1 1-1t1 1v5h5q1 0 1 1t-1 1';
+const minus = 'M18 13H6q-1 0-1-1t1-1h12q1 0 1 1t-1 1';
+const bin = 'M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2zM9 9h6q1 0 1 1v8q0 1-1 1H9q-1 0-1-1v-8q0-1 1-1m6.500-5-1-1h-5l-1 1H6q-1 0-1 1t1 1h12q1 0 1-1t-1-1z';
+const glass = 'M15.500 14h-.800l-.300-.300A6.500 6.500 0 1 0 13.700 14.400l.300.300v.800l4.300 4.300q.700.600 1.400 0t0-1.400zM9.500 14a4.500 4.500 0 1 1 0-9 4.500 4.500 0 0 1 0 9';
+const closed = 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16m-4-9h8q1 0 1 1t-1 1H8q-1 0-1-1t1-1';
+const whole = (url) => (url.includes('themealdb.com/images/') ? url.replace(/\/(small|medium|large)$/, '') : url);
+const sized = (url, size) => (url.includes('themealdb.com/images/') ? `${whole(url)}/${size}` : url);
+const photo = (url, style = '') =>
+`<span class="photo"${style}><img src="${safe(url)}" alt="" crossorigin="anonymous" decoding="async" onerror="this.className='off'"></span>`;
+const later = (url) => photo(url).replace(' src=', ' loading="lazy" src=');
+function spread() {
+const photos = [...new Set([view.restaurant.image, ...view.menu.map((m) => m.image)].filter(Boolean).map(whole))];
+if (!photos.length) return '';
+const w = innerWidth, width = w > 800 ? 760 : w - (w >= 700 ? 64 : 32), height = w >= 720 ? 220 : 148;
+const shape = width / height;
+const pairs = Math.min((photos.length - 1) >> 1, shape >= 3.4 ? 3 : shape >= 2.5 ? 2 : 1);
+if (pairs < 1) return `<div class="spread">${photo(photos[0])}</div>`;
+const small = Math.min(((height - 3) / 2) * 1.3, (width * 0.55) / pairs);
+let out = photo(width > 700 ? photos[0] : sized(photos[0], 'large'));
+for (let i = 0; i < pairs; i++) {
+out += `<span class="pair" style="width:${small}px">${photo(sized(photos[1 + i * 2], 'medium'))}${photo(sized(photos[2 + i * 2], 'medium'))}</span>`;
+}
+return `<div class="spread">${out}</div>`;
+}
+const logo = () => `<div class="logo" role="img" aria-label="${t('The Food Hall')}"><i></i>${t('The Food Hall')}</div>`;
+function tableHead() {
+const { restaurant: r, table, orders } = view;
+const mark = /(\d+)\s*$/.exec(table.label)?.[1] ?? [...table.label.trim()][0];
+const fits = mark.length > 2 ? ` style="font-size:${28 / (mark.length * 0.62)}px"` : '';
+return `<header>${logo()}${spread()}
+<div class="who"><span class="mark" aria-hidden="true"${fits}>${safe(mark)}</span><div>
+<h1>${safe(t(r.name))}</h1><p>${safe(tableName(table.label))}${ar ? '،' : ','} ${safe(table.seats)} ${t('seats')}</p></div></div>
+<p class="code">${t("Your table's code, for everyone sitting with you:")} <b>${safe(table.code)}</b></p>
+<p>${t('Order from your table. Nothing to install, and you pay at the table when you leave.')}</p>
+${r.isOpen ? '' : `<div class="panel closed">${icon(24, closed)}<p>${t("The kitchen isn't taking orders right now. Please ask the staff.")}</p></div>`}
+${orders.length ? `<h2>${t("Your table's orders")}</h2>${orders.map(order).join('')}` : ''}</header>`;
+}
+const order = (o) => {
+const [label, colour] = made.statuses[o.status];
+const names = o.lines.map((l) => times(l.quantity, dish({ id: l.itemId }, l.name))).join(ar ? '، ' : ', ');
+return `<div class="panel order"><p><b>${safe(o.id.length > 12 ? o.id.slice(0, 8) : o.id)}</b><span class="tag" style="color:var(--${colour})">${t(label)}</span></p>
+<p>${safe(names)}</p><small>${egp(o.lines.reduce((s, l) => s + l.price * l.quantity, 0))}</small></div>`;
+};
+function askHead() {
+return `<header class="ask">${logo()}<h1>${safe(t(view.restaurant.name))}</h1>
+<h2>${printed ? t("Type your table's code to order") : t('This table code has changed')}</h2>
+<p>${printed
+? t('The staff give it to you when you sit down. Each seating has its own, so only your table can order and see its orders.')
+: t('Each seating has its own code. Ask the staff for the new one and type it here.')}</p>
+<form><label class="field"><span>${t("Your table's code")}</span><input name="code" placeholder=" " autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
+<p class="problem" role="alert">${view.problem ?? ''}</p><button class="go">${t('Open my table')}</button></form></header>`;
+}
+const canOrder = (m) => view.table && m.available && view.restaurant.isOpen;
+function row(m) {
+const name = safe(dish(m, m.name)), about = m.available ? dish(m, m.description) : t('Sold out today');
+return `<li class="dish${m.image ? ' pic' : ''}${m.available ? '' : ' gone'}" data-id="${safe(m.id)}">
+<button class="open"${m.available ? '' : ' disabled'}><span class="name">${name}</span>
+${about ? `<span class="about" dir="${hasArabic(about) ? 'rtl' : 'ltr'}">${safe(about)}</span>` : ''}<span class="price">${egp(m.price)}</span></button>
+${m.image || view.table ? `<span class="at">${m.image ? later(m.image) : ''}${view.table ? '<span class="control"></span>' : ''}</span>` : ''}</li>`;
+}
+function control(m) {
+const at = root.querySelector(`[data-id="${CSS.escape(m.id)}"] .control`);
+if (!at) return;
+const n = basket.get(m.id) ?? 0, held = root.contains(document.activeElement) && at.contains(document.activeElement) && document.activeElement.className;
+at.classList.toggle('some', n > 0);
+at.innerHTML = n
+? `<button class="less" aria-label="${t('One less')}">${icon(18, n === 1 ? bin : minus)}</button><span aria-label="${n} ${t('in your basket')}" role="img">${n}</span><button class="more" aria-label="${t('One more')}">${icon(18, plus)}</button>`
+: `<button class="more" aria-label="${t('Add')} ${safe(dish(m, m.name))}"${canOrder(m) ? '' : ' disabled'}>${icon(20, plus)}</button>`;
+if (held) (at.querySelector(`.${held}`) ?? at.querySelector('.more')).focus();
+}
+const lines = () => view.menu.filter((m) => basket.get(m.id));
+const total = () => lines().reduce((s, m) => s + basket.get(m.id) * m.price, 0);
+function bottom() {
+const mine = lines(), count = mine.reduce((s, m) => s + basket.get(m.id), 0);
+const [list, bar] = [root.querySelector('aside'), root.querySelector('footer')];
+if (!count) return void (list.innerHTML = bar.innerHTML = '');
+if (!list.firstChild) {
+list.innerHTML = `<h2>${t('Your basket')}</h2><div class="panel"><ul></ul>
+<label class="note"><span class="hidden">${t('Note for the kitchen')}</span><input name="note" maxlength="200" autocomplete="off" placeholder="${t('Note for the kitchen')}"><small aria-hidden="true">${note.length}/200</small></label></div>`;
+list.querySelector('input').value = note;
+}
+list.querySelector('ul').innerHTML = mine
+.map((m) => `<li><span>${safe(times(basket.get(m.id), dish(m, m.name)))}</span><span>${egp(m.price * basket.get(m.id))}</span></li>`).join('');
+bar.innerHTML = `${trouble ? `<p class="trouble" role="alert">${t("Your order wasn't sent, because there's no connection. Your basket is still here: try again in a moment.")}</p>` : ''}
+<button class="send"${sending || !view.restaurant.isOpen ? ' disabled' : ''}>${sending ? '<i class="spin"></i>' : `<b>${count}</b>`}<span>${sending ? t('Sending…') : t('Send to the kitchen')}</span>${egp(total())}</button>`;
+}
+function draw() {
+if (gone) return;
+const sections = [...new Set(view.menu.map((m) => m.section))];
+root.lang = ar ? 'ar' : 'en';
+root.dir = ar ? 'rtl' : 'ltr';
+root.innerHTML = `<main tabindex="-1">${view.table ? tableHead() : askHead()}
+<nav><button class="search" aria-label="${t('Search this menu')}"${broken ? ' disabled' : ''}>${icon(24, glass)}</button><div>${sections.map((s) => `<button>${safe(t(s))}</button>`).join('')}</div></nav>
+${sections.map((s) => `<section><h2>${safe(t(s))}</h2><ul class="dishes">${view.menu.filter((m) => m.section === s).map(row).join('')}</ul></section>`).join('')}
+<aside></aside><div class="end"></div></main><footer></footer>`;
+if (view.table) view.menu.forEach(control);
+bottom();
+follow();
+root.querySelector('main').addEventListener('scroll', () => { moved = performance.now(); follow(); }, { passive: true });
+}
+const scroller = () => root.querySelector('main');
+const tops = () => {
+const bar = root.querySelector('nav').offsetHeight;
+return [...root.querySelectorAll('section')].map((s) => s.offsetTop - bar);
+};
+function follow() {
+const at = scroller(), top = tops(), end = at.scrollHeight - at.clientHeight;
+let on = Math.max(0, top.findLastIndex((y) => y <= at.scrollTop + 8));
+if (end > 0 && at.scrollTop >= end - 2 && top.at(-1) > at.scrollTop) on = top.length - 1;
+root.querySelectorAll('nav div button').forEach((b, i) => {
+if ((b.getAttribute('aria-current') === 'true') === (i === on)) return;
+b.setAttribute('aria-current', i === on);
+if (i === on) b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.offsetLeft - (b.parentNode.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+});
+}
+function put(m, n) {
+if (n > 20 || (n > 0 && !basket.get(m.id) && basket.size >= 30)) return;
+n > 0 ? basket.set(m.id, n) : basket.delete(m.id);
+sending = trouble = false;
+control(m);
+changed();
+bottom();
+}
+function changed() {
+changes++;
+try { sessionStorage.setItem('food-hall-first', JSON.stringify({ at: location.search, code: view.table?.code, typed, items: [...basket], note })); } catch {}
+}
+function open(m) {
+let n = 1;
+const order = canOrder(m), text = m.description && dish(m, m.description);
+sheet = document.createElement('dialog');
+sheet.setAttribute('aria-label', dish(m, m.name));
+const show = () => {
+sheet.innerHTML = `${m.image ? photo(whole(m.image)) : ''}<div><h2>${safe(dish(m, m.name))}</h2>
+${text ? `<p class="about" dir="${hasArabic(text) ? 'rtl' : 'ltr'}">${safe(text)}</p>` : ''}<p class="price">${egp(m.price)}</p>
+${order ? `<div class="put"><span class="count"><button class="fewer" aria-label="${t('One less')}">${icon(18, minus)}</button><span aria-live="polite">1</span><button class="further" aria-label="${t('One more')}">${icon(18, plus)}</button></span><button class="go"></button></div>` : ''}</div>`;
+count(0);
+};
+const count = (by) => {
+if (!order) return;
+n = Math.max(1, n + by);
+sheet.querySelector('.count span').textContent = n;
+sheet.querySelector('.fewer').disabled = n === 1;
+sheet.querySelector('.go').textContent = `${t('Add')} ${n} · ${egp(m.price * n)}`;
+};
+show();
+sheet.addEventListener('click', (e) => {
+if (e.target === sheet) return sheet.close();
+const b = e.target.closest('button');
+if (b?.className === 'go') { put(m, Math.min(20, (basket.get(m.id) ?? 0) + n)); sheet.close(); }
+else if (b) count(b.className === 'fewer' ? -1 : 1);
+});
+sheet.addEventListener('close', () => { sheet.remove(); sheet = null; });
+root.append(sheet);
+sheet.showModal();
+}
+root.addEventListener('click', (e) => {
+const b = e.target.closest('button');
+if (!b || sheet) return;
+const item = view.menu.find((m) => m.id === b.closest('.dish')?.dataset.id);
+if (item) {
+const n = basket.get(item.id) ?? 0;
+if (b.className === 'open') open(item);
+else put(item, n + (b.className === 'more' ? 1 : -1));
+} else if (b.className === 'search') {
+search = true;
+b.innerHTML = '<i class="spin"></i>';
+} else if (b.className === 'send') {
+if (broken && trouble && navigator.onLine) return location.reload();
+trouble = broken;
+sending = !broken;
+changes++;
+clearTimeout(late);
+late = setTimeout(notSent, 120_000);
+bottom();
+} else if (b.closest('nav')) {
+const i = [...b.parentNode.children].indexOf(b);
+scroller().scrollTo({ top: tops()[i], behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+});
+root.addEventListener('input', (e) => {
+if (e.target.name !== 'note') return;
+note = e.target.value;
+e.target.nextSibling.textContent = `${note.length}/200`;
+changed();
+});
+root.addEventListener('submit', async (e) => {
+e.preventDefault();
+const field = e.target.code, code = clean(field.value.replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660).replace(/[\s-]/g, ''));
+typed = code;
+changed();
+opening = /^[A-HJKMNP-Z2-9]{6}$/.test(code);
+waiting = false;
+let problem = t('A code is six letters and numbers.');
+if (opening) {
+field.blur();
+e.target.querySelector('.go').innerHTML = '<i class="spin"></i>';
+const found = await at(code).catch(() => null);
+if (gone || typed !== code) return;
+if (!found) return void ((broken || !navigator.onLine) && unanswered());
+opening = false;
+view = found;
+problem = found.table ? null : found.problem ?? t("That isn't this table's code. Check it with the staff.");
+}
+view.problem = problem;
+changed();
+ask(field.value);
+if (view.table) scroller().focus();
+});
+function ask(text) {
+draw();
+const field = root.querySelector('input[name=code]');
+if (field) field.value = text;
+}
+function unanswered() {
+if (!opening || !root.querySelector('form')) return;
+opening = false;
+waiting = true;
+view.problem = t("Your table opens as soon as you're back online.");
+ask(root.querySelector('input[name=code]').value);
+}
+addEventListener('online', () => { if (waiting && !root.querySelector('input:focus')) root.querySelector('form')?.requestSubmit(); });
+for (const name of ['touchstart', 'touchend', 'touchcancel']) {
+addEventListener(name, (e) => { touching = e.touches.length; moved = performance.now(); }, { passive: true, capture: true });
+}
+for (const name of ['mousedown', 'keydown']) addEventListener(name, () => { moved = performance.now() + 500; }, true);
+for (const name of ['keydown', 'keyup']) addEventListener(name, (e) => { if (root.firstChild) e.stopImmediatePropagation(); }, true);
+let last = innerWidth;
+addEventListener('resize', () => {
+if (!view?.table || !root.firstChild || innerWidth === last) return;
+last = innerWidth;
+const old = root.querySelector('.spread');
+if (old) old.outerHTML = spread();
+});
+const stored = () => new Promise((done) => {
+const ask = indexedDB.open('preferences');
+ask.onupgradeneeded = () => ask.transaction.abort();
+ask.onerror = () => done({});
+ask.onsuccess = () => {
+const db = ask.result, found = {};
+try {
+const read = db.transaction('box').objectStore('box');
+for (const name of ['FOOD_STATE', 'TABLE_CODE', 'TABLE_BASKET']) {
+read.get(name).onsuccess = (e) => { if (typeof e.target.result === 'string') found[name] = JSON.parse(e.target.result); };
+}
+read.transaction.oncomplete = read.transaction.onabort = () => { db.close(); done(found); };
+} catch { db.close(); done({}); }
+};
+});
+let saved = {};
+async function at(code) {
+return live ? atRestaurant(clean(code)) : inDemo(clean(code));
+}
+function inDemo(code) {
+const food = saved.FOOD_STATE ?? made.seed;
+const tables = food.tables ?? made.seed.tables, orders = food.tables ? (food.tableOrders ?? []) : made.seed.tableOrders;
+const table = tables.find((x) => x.code === code) ?? null;
+const restaurant = food.restaurants.find((x) => x.id === (table?.restaurantId ?? rid ?? 'r1'));
+if (!restaurant || restaurant.status !== 'approved' || !made.seed.restaurants.some((x) => x.id === restaurant.id)) return null;
+const menu = food.menu.filter((m) => m.restaurantId === restaurant.id);
+return page(restaurant, menu, table, orders.filter((o) => table && o.seating === code).sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1)));
+}
+const server = window.foodHallServer ?? `https://firestore.googleapis.com/v1/projects/${made.project}/databases/(default)/documents`;
+const read = async (path) => {
+const answer = await fetch(`${server}/restaurants/${path}?key=${made.key}`);
+if (answer.status === 404) return null;
+if (!answer.ok) throw answer.status;
+return plain({ mapValue: await answer.json() });
+};
+function plain(v) {
+if (v.mapValue) return Object.fromEntries(Object.entries(v.mapValue.fields ?? {}).map(([k, x]) => [k, plain(x)]));
+if (v.arrayValue) return (v.arrayValue.values ?? []).map(plain);
+const [kind, value] = Object.entries(v)[0];
+return kind === 'integerValue' || kind === 'doubleValue' ? Number(value) : value;
+}
+let place;
+async function atRestaurant(code) {
+if (!/^[a-z0-9][a-z0-9-]{1,39}$/.test(rid)) return null;
+place ??= read(rid);
+const [r, found] = await Promise.all([place, /^[A-HJKMNP-Z2-9]{6}$/.test(code) ? read(`${rid}/tables/${code}`) : null]);
+if (!r) return null;
+const soldOut = r.soldOut ?? [];
+const menu = Object.entries(r.menu ?? {}).sort((a, b) => (a[1].n ?? 0) - (b[1].n ?? 0)).map(([id, m]) => ({
+id, name: m.name ?? '', description: m.description ?? '', price: m.price ?? 0, image: m.image ?? '', section: m.section ?? 'Mains', available: !soldOut.includes(id),
+}));
+return page({ name: r.name ?? '', image: r.image ?? '', isOpen: r.isOpen === true }, menu, found && { ...found, code }, []);
+}
+function page(restaurant, menu, table, orders) {
+if (!menu.length) return null;
+const wrong = table && printed && table.id !== printed;
+return { restaurant, menu, table: wrong ? null : table, orders, problem: wrong ? t('That code is for another table. Check it with the staff.') : null };
+}
+const idle = () => performance.now() - moved > (touching ? 5000 : 200) && !sheet && !root.querySelector('input:focus');
+const done = () => {
+const y = scroller().scrollTop, top = tops(), i = top.findLastIndex((x) => x <= y);
+const seen = [...root.querySelectorAll('.photo img')].filter((p) => {
+const box = p.getBoundingClientRect();
+return p.complete && p.naturalWidth && box.bottom > 0 && box.top < innerHeight;
+});
+return JSON.stringify({ code: typed, field: root.querySelector('input[name=code]')?.value ?? '', items: changes ? Object.fromEntries(basket) : null, total: total(), note: changes ? note : null, section: i, by: i < 0 ? y : y - top[i], photos: seen.map((p) => p.src), search, send: sending });
+};
+const leave = () => {
+gone = true;
+root.replaceChildren();
+document.getElementById('splash')?.remove();
+};
+window.foodHallFirst = {
+showing: () => !!root.firstChild,
+remove: leave,
+async handOver(take, finish) {
+for (;;) {
+while (!idle()) await new Promise((r) => setTimeout(r, 60));
+const before = changes, y = scroller().scrollTop;
+try { await take(done()); } catch (e) { console.error(e); break; }
+if (before === changes && idle() && Math.abs(scroller().scrollTop - y) < 1) break;
+}
+const on = root.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') ?? document.activeElement.textContent : null;
+const last = done();
+leave();
+try { sessionStorage.removeItem('food-hall-first'); } catch {}
+finish(last);
+if (on) [...document.querySelectorAll('flt-semantics[role=button], flt-semantics[flt-tappable]')].find((e) => (e.getAttribute('aria-label') ?? e.textContent) === on.trim())?.focus();
+},
+};
+function notSent() {
+if (!sending || !root.firstChild) return;
+trouble = true;
+sending = false;
+bottom();
+}
+addEventListener('offline', () => { notSent(); unanswered(); });
+function lost() {
+if (broken || gone || document.querySelector('flt-semantics')) return;
+broken = true;
+if (!root.firstChild) return;
+const button = root.querySelector('.search');
+button.innerHTML = icon(24, glass);
+button.disabled = true;
+search = false;
+notSent();
+unanswered();
+}
+addEventListener('error', (e) => { if (e.target?.tagName === 'SCRIPT') lost(); }, true);
+addEventListener('unhandledrejection', lost);
+(async () => {
+const wanted = link.get('lang');
+let kept = null;
+try { kept = localStorage.getItem('food-hall-language'); } catch {}
+const known = (code) => (['ar', 'en'].includes(code) ? code : null);
+ar = (known(wanted) ?? known(kept) ?? navigator.language.slice(0, 2)) === 'ar';
+if (live) place = read(rid).catch(() => null);
+saved = await Promise.race([stored().catch(() => ({})), new Promise((r) => setTimeout(r, 2000, null))]);
+if (!saved) return void root.classList.remove('soon');
+const { TABLE_CODE: k, TABLE_BASKET: b } = saved;
+const again = k && k.restaurant === rid && k.link === (printed ?? linkCode) ? k.code : null;
+let old = null;
+try { old = JSON.parse(sessionStorage.getItem('food-hall-first')); } catch {}
+if (old?.at !== location.search) old = null;
+typed = old?.typed ?? null;
+view = await at(typed ?? again ?? linkCode);
+root.classList.remove('soon');
+if (!view || gone || document.querySelector('flt-semantics')) return void (view = null);
+if (!view.table) typed = null;
+if (live && b?.order) return void (view = null);
+if (view.table && old?.code === view.table.code) {
+old.items.forEach(([id, n]) => basket.set(id, n));
+note = old.note ?? '';
+changes++;
+} else if (live && view.table && b && b.restaurant === rid && b.code === view.table.code) {
+Object.entries(b.items).forEach(([id, n]) => basket.set(id, n));
+note = b.note ?? '';
+}
+draw();
+})().catch(() => { root.classList.remove('soon'); root.replaceChildren(); });
+})();
+</script>
+  <div id="splash">
+    <img class="center day" loading="lazy" aria-hidden="true" alt="" src="splash/img/light-1x.png" srcset="splash/img/light-1x.png 1x, splash/img/light-2x.png 2x, splash/img/light-3x.png 3x, splash/img/light-4x.png 4x">
+    <img class="center night" loading="lazy" aria-hidden="true" alt="" src="splash/img/dark-1x.png" srcset="splash/img/dark-1x.png 1x, splash/img/dark-2x.png 2x, splash/img/dark-3x.png 3x, splash/img/dark-4x.png 4x">
+  </div>
+  <script>(()=>{var T=()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,95,1,120,0]))&&WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))&&!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,2,23,1,14,119,97,115,109,58,106,115,45,115,116,114,105,110,103,4,99,97,115,116,0,0]),{builtins:["js-string"]})&&WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,10,13,1,11,0,2,64,31,64,1,2,0,11,11,11]));var _={blink:!0,gecko:!1,webkit:!1,unknown:!1},F=()=>navigator.vendor==="Google Inc."||navigator.userAgent.includes("Edg/")?"blink":navigator.vendor==="Apple Computer, Inc."?"webkit":navigator.vendor===""&&navigator.userAgent.includes("Firefox")?"gecko":"unknown",C=F(),K=()=>typeof ImageDecoder>"u"?!1:C==="blink",B=()=>typeof Intl.v8BreakIterator<"u"&&typeof Intl.Segmenter<"u",D=()=>typeof window.TextCluster<"u",$=()=>{let n=navigator.userAgent.match(/firefox\/(\d+)/i);return n?parseInt(n[1],10):-1},O=()=>C==="gecko"&&$()<147?!1:window._flutter?.supportsDart2Wasm??T(),M=()=>{let n=document.createElement("canvas");return n.width=1,n.height=1,n.getContext("webgl2")!=null?2:n.getContext("webgl")!=null?1:-1},H=()=>window.chrome&&chrome.runtime&&chrome.runtime.id,g={browserEngine:C,hasImageCodecs:K(),hasChromiumBreakIterators:B(),hasTextCluster:D(),get supportsDart2Wasm(){return O()},crossOriginIsolated:window.crossOriginIsolated,webGLVersion:M(),isChromeExtension:H()};function w(...n){return new URL(E(...n),document.baseURI).toString()}function E(...n){return n.filter(e=>!!e).map((e,s)=>s===0?I(e):z(I(e))).filter(e=>e.length).join("/")}function z(n){let e=0;for(;e<n.length&&n.charAt(e)==="/";)e++;return n.substring(e)}function I(n){let e=n.length;for(;e>0&&n.charAt(e-1)==="/";)e--;return n.substring(0,e)}function U(n,e){return n.canvasKitBaseUrl?n.canvasKitBaseUrl:e.engineRevision&&!e.useLocalCanvasKit?E("https://www.gstatic.com/flutter-canvaskit",e.engineRevision):"canvaskit"}var y=class{constructor(){this._scriptLoaded=!1}setTrustedTypesPolicy(e){this._ttPolicy=e}async loadEntrypoint(e){let{entrypointUrl:s=w("main.dart.js"),onEntrypointLoaded:r,nonce:t}=e||{};return this._loadJSEntrypoint(s,r,t)}async load(e,s,r,t,i){i??=d=>{d.initializeEngine(r).then(u=>u.runApp())};let{entrypointBaseUrl:a}=r,{entryPointBaseUrl:l}=r;if(!a&&l&&(console.warn("[deprecated] `entryPointBaseUrl` is deprecated and will be removed in a future release. Use `entrypointBaseUrl` instead."),a=l),e.compileTarget==="dart2wasm")return this._loadWasmEntrypoint(e,s,a,i,r?.wasmDeferredModulesLoader);{let d=e.mainJsPath??"main.dart.js",u=w(a,d);return this._loadJSEntrypoint(u,i,t)}}didCreateEngineInitializer(e){typeof this._didCreateEngineInitializerResolve=="function"&&(this._didCreateEngineInitializerResolve(e),this._didCreateEngineInitializerResolve=null,delete _flutter.loader.didCreateEngineInitializer),typeof this._onEntrypointLoaded=="function"&&this._onEntrypointLoaded(e)}_loadJSEntrypoint(e,s,r){let t=typeof s=="function";if(!this._scriptLoaded){this._scriptLoaded=!0;let i=this._createScriptTag(e,r);if(t)console.debug("Injecting <script> tag. Using callback."),this._onEntrypointLoaded=s,document.head.append(i);else return new Promise((a,l)=>{console.debug("Injecting <script> tag. Using Promises. Use the callback approach instead!"),this._didCreateEngineInitializerResolve=a,i.addEventListener("error",l),document.head.append(i)})}}async _loadWasmEntrypoint(e,s,r,t,i){if(!this._scriptLoaded){this._scriptLoaded=!0,this._onEntrypointLoaded=t;let{mainWasmPath:a,jsSupportRuntimePath:l}=e,d=w(r,a),u=w(r,l);this._ttPolicy!=null&&(u=this._ttPolicy.createScriptURL(u));let p=(await import(u)).compileStreaming(fetch(d)),o;e.renderer==="skwasm"?o=(async()=>{let h=await s.skwasm;return window._flutter_skwasmInstance=h,{skwasm:h.wasmExports,skwasmWrapper:h,ffi:{memory:h.wasmMemory}}})():o=Promise.resolve({});let f=await p,v=(h,R)=>Promise.all(h.map(L=>fetch(w(r,L)).then(j=>R(L,j))));await(await f.instantiate(await o,{loadDeferredModules:i||v})).invokeMain()}}_createScriptTag(e,s){let r=document.createElement("script");r.type="application/javascript",s&&(r.nonce=s);let t=e;return this._ttPolicy!=null&&(t=this._ttPolicy.createScriptURL(e)),r.src=t,r}};async function P(n,e,s){if(e<0)return n;let r,t=new Promise((i,a)=>{r=setTimeout(()=>{a(new Error(`${s} took more than ${e}ms to resolve. Moving on.`,{cause:P}))},e)});return Promise.race([n,t]).finally(()=>{clearTimeout(r)})}var b=class{setTrustedTypesPolicy(e){this._ttPolicy=e}loadServiceWorker(e){if(!e||!("serviceWorker"in navigator))return Promise.resolve();let s=()=>{console.warn(`Loading the service worker using Flutter bootstrap is deprecated and will stop working in a future release.
+For more details, see: https://github.com/flutter/flutter/issues/156910`)},r=()=>{let{serviceWorkerVersion:t,serviceWorkerUrl:i=w(`flutter_service_worker.js?v=${t}`),timeoutMillis:a=4e3}=e,l=i;this._ttPolicy!=null&&(l=this._ttPolicy.createScriptURL(l));let d=navigator.serviceWorker.register(l).then(u=>this._getNewServiceWorker(u,t)).then(this._waitForServiceWorkerActivation);return P(d,a,"prepareServiceWorker")};return e.serviceWorkerUrl!=null?(s(),r()):navigator.serviceWorker.getRegistration().then(t=>t?r():Promise.resolve())}async _getNewServiceWorker(e,s){if(!e.active&&(e.installing||e.waiting))return console.debug("Installing/Activating first service worker."),e.installing||e.waiting;if(e.active.scriptURL.endsWith(s))return console.debug("Loading from existing service worker."),e.active;{let r=await e.update();return console.debug("Updating service worker."),r.installing||r.waiting||r.active}}async _waitForServiceWorkerActivation(e){if(!e||e.state==="activated")if(e){console.debug("Service worker already active.");return}else throw new Error("Cannot activate a null service worker!");return new Promise((s,r)=>{e.addEventListener("statechange",()=>{e.state==="activated"&&(console.debug("Activated new service worker."),s())})})}};var k=class{constructor(e,s="flutter-js"){let r=e||[/\.js$/,/\.mjs$/];window.trustedTypes&&(this.policy=trustedTypes.createPolicy(s,{createScriptURL:function(t){if(t.startsWith("blob:"))return t;let i=new URL(t,window.location),a=i.pathname.split("/").pop();if(r.some(d=>d.test(a)))return i.toString();console.error("URL rejected by TrustedTypes policy",s,":",t,"(download prevented)")}}))}};var S=(n,e)=>{let s=window._flutter?.buildConfig?.wasmHashes,r=s?.[e];if(!r&&e?.includes("/")){let c=e.split("/").pop();r=s?.[c]}let t=!!navigator.crossOriginStorage?.getFileHandle;t&&console.log("Cross-Origin Storage is supported. See https://wicg.github.io/cross-origin-storage/ for more details.");let i={headers:{"Content-Type":"application/wasm"}},a=async c=>{let p={algorithm:"SHA-256",value:c};try{let f=await(await navigator.crossOriginStorage.getFileHandle(p)).getFile();return new Response(f.stream(),i)}catch(o){o&&o.name!=="NotFoundError"&&o.name!=="NotAllowedError"&&console.warn("Unexpected error during retrieval of "+e+" (hash: "+c+").",o)}},l=(c,p)=>{let o={algorithm:"SHA-256",value:c};(async()=>{try{let v=await(await navigator.crossOriginStorage.getFileHandle(o,{create:!0,origins:"*"})).createWritable();await p.pipeTo(v)}catch(f){p.cancel().catch(()=>{}),console.warn(`Error storing ${e} (hash: ${c}):`,f)}})()},d=async()=>{if(t&&r){let p=await a(r);if(p)return p}let c=await fetch(n);if(t&&r&&c.ok&&c.body){let[p,o]=c.body.tee();return l(r,o),new Response(p,i)}return c},u=WebAssembly.compileStreaming(d());return(c,p)=>((async()=>{let o=await u,f=await WebAssembly.instantiate(o,c);p(f,o)})(),{})};var A=(n,e,s,r)=>(window.flutterCanvasKitLoaded=(async()=>{if(window.flutterCanvasKit)return window.flutterCanvasKit;let t=s.hasChromiumBreakIterators&&s.hasImageCodecs;if(!t&&e.canvasKitVariant=="chromium")throw"Chromium CanvasKit variant specifically requested, but unsupported in this browser";let i=t&&e.canvasKitVariant!=="full",a=i&&e.preferWebParagraph&&s.hasTextCluster,l=r;a?l=w(l,"webparagraph"):i&&(l=w(l,"chromium"));let d=w(l,"canvaskit.js");n.flutterTT.policy&&(d=n.flutterTT.policy.createScriptURL(d));let u="canvaskit.wasm";a?u="webparagraph/canvaskit.wasm":i&&(u="chromium/canvaskit.wasm");let c=S(w(l,"canvaskit.wasm"),u),p=await import(d);return window.flutterCanvasKit=await p.default({instantiateWasm:c}),window.flutterCanvasKit})(),window.flutterCanvasKitLoaded);var x=async(n,e,s,r)=>{let t=!s.hasImageCodecs||!s.hasChromiumBreakIterators;t&&e.enableWimp&&console.error("Flutter Web: wimp_heavy is required but it hasn't been implemented yet.");let i=t?"skwasm_heavy":e.enableWimp?"wimp":"skwasm",a=w(r,`${i}.js`),l=a;n.flutterTT.policy&&(l=n.flutterTT.policy.createScriptURL(l));let d=S(w(r,`${i}.wasm`),`${i}.wasm`),u=await import(l);return!s.crossOriginIsolated&&!e.forceSingleThreadedSkwasm&&!e.suppressMultithreadingWarning&&console.warn(`Flutter Web: Skwasm uses multi-threading and web workers for better performance, but your page needs to be cross-origin isolated to support multi-threading. Skwasm will run in single-threaded mode.
+To enable multithreading, serve your app with these HTTP response headers:
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+See https://web.dev/articles/coop-coep for guidance.
+To silence this warning, set \`suppressMultithreadingWarning: true\` in your Flutter configuration.`),await u.default({skwasmSingleThreaded:!s.crossOriginIsolated||s.isChromeExtension||e.forceSingleThreadedSkwasm,instantiateWasm:d,locateFile:(c,p)=>c.endsWith(".ww.js")?URL.createObjectURL(new Blob([`
+"use strict";
+
+let eventListener;
+eventListener = (message) => {
+    const pendingMessages = [];
+    const data = message.data;
+    data["instantiateWasm"] = (info,receiveInstance) => {
+        const instance = new WebAssembly.Instance(data["wasm"], info);
+        return receiveInstance(instance, data["wasm"])
+    };
+    import(data.js).then(async (skwasm) => {
+        await skwasm.default(data);
+
+        removeEventListener("message", eventListener);
+        for (const message of pendingMessages) {
+            dispatchEvent(message);
+        }
+    });
+    removeEventListener("message", eventListener);
+    eventListener = (message) => {
+
+        pendingMessages.push(message);
+    };
+
+    addEventListener("message", eventListener);
+};
+addEventListener("message", eventListener);
+`],{type:"application/javascript"})):w(r,c),mainScriptUrlOrBlob:a})};var W=class{async loadEntrypoint(e){let{serviceWorker:s,...r}=e||{},t=new k,i=new b;i.setTrustedTypesPolicy(t.policy),await i.loadServiceWorker(s).catch(l=>{console.warn("Exception while loading service worker:",l)});let a=new y;return a.setTrustedTypesPolicy(t.policy),this.didCreateEngineInitializer=a.didCreateEngineInitializer.bind(a),a.loadEntrypoint(r)}async load({serviceWorkerSettings:e,onEntrypointLoaded:s,nonce:r,config:t}={}){t??={};let i=_flutter.buildConfig;if(!i)throw"FlutterLoader.load requires _flutter.buildConfig to be set";let a=g.supportsDart2Wasm,l=t.wasmAllowList?.[g.browserEngine]??_[g.browserEngine],d=m=>{switch(m){case"skwasm":return a?g.webGLVersion>0?null:"Skwasm requires WebGL support; this browser does not provide it.":"Skwasm requires WebAssembly features (WasmGC, SIMD, js-string builtins, try_table) that this browser does not support.";default:return null}},u=m=>{if(m.compileTarget==="dart2wasm"){if(!a)return"dart2wasm requires WebAssembly features (WasmGC, SIMD, js-string builtins, try_table) that this browser does not support.";if(!l)return t.wasmAllowList?.[g.browserEngine]===!1?`WebAssembly is disabled by your wasmAllowList configuration for browser engine "${g.browserEngine}".`:`WebAssembly is disabled by default for browser engine "${g.browserEngine}".`}return t.renderer&&t.renderer!=m.renderer?`The application is configured to use the "${t.renderer}" renderer; this build targets "${m.renderer}".`:d(m.renderer)},c,p=[];for(let m of i.builds){let h=u(m);if(h===null){c=m;break}p.push({candidate:m,reason:h})}if(t.verboseBuildSelection)for(let m of p)console.warn(`Flutter Web: build ${m.candidate.compileTarget}/${m.candidate.renderer} was skipped: ${m.reason}`);if(!c)throw console.warn("Flutter Web: no compatible build found for this browser."+(t.verboseBuildSelection?"":" Set `verboseBuildSelection: true` in your Flutter configuration to see why each candidate was rejected.")),new Error("FlutterLoader could not find a build compatible with configuration and environment.");let o={};o.flutterTT=new k,e&&(o.serviceWorkerLoader=new b,o.serviceWorkerLoader.setTrustedTypesPolicy(o.flutterTT.policy),await o.serviceWorkerLoader.loadServiceWorker(e).catch(m=>{console.warn("Exception while loading service worker:",m)}));let f=U(t,i);c.renderer==="canvaskit"?o.canvasKit=A(o,t,g,f):c.renderer==="skwasm"&&(o.skwasm=x(o,t,g,f));let v=new y;return v.setTrustedTypesPolicy(o.flutterTT.policy),this.didCreateEngineInitializer=v.didCreateEngineInitializer.bind(v),v.load(c,o,t,r,s)}};window._flutter||(window._flutter={});window._flutter.loader||(window._flutter.loader=new W);})();
+
+
+if (!window._flutter) {
+  window._flutter = {};
+}
+_flutter.buildConfig = {"engineRevision":"9cd60c2018612c4602571f959abc20236181c996","wasmHashes":{"chromium/canvaskit.wasm":"e269e717aad848981ed07db8573b4f7923ccd557d2e696f2944f541f4ff3df9f","webparagraph/canvaskit.wasm":"01f0337c620a2afe20b92578ab5ec8db8e5bb6eccdef751d30bac9d1d683988e","skwasm.wasm":"eee8d9962314004a929380cfcc44ccdec7319710647529265fb9abd3a05cc2a7","skwasm_heavy.wasm":"7f038b46cf04e0237a80a506cfab62af7195d487a4a00949c99274737a88373b","wimp.wasm":"ff8c68c4930436f8b0e9e18d75e8dd643c4f0c6fc26acb52de6ed7196b05d113","canvaskit.wasm":"f3c2ff164f324217ebe1d84900110e425c0195fc63f34e8b58de842a047e0c1c"},"builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"},{}]};
+
+_flutter.loader.load();
+</script>
+
+
+</body></html>

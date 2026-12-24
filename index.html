@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/mark.png">
+<title>The Food Hall</title>
+<meta name="description" content="The Food Hall is a bilingual food app: delivery, ordering from the table by QR code, restaurant menus, a kitchen screen and recipes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+// Light, dark or automatic, before anything is drawn. The app keeps the choice
+// under the same name (web/index.html), so the page and the app agree.
+var foodHallTheme=(function(){
+  var KEY='food-hall-theme',page=document.documentElement,device=matchMedia('(prefers-color-scheme: dark)'),choice=null;
+  function read(){try{choice=localStorage.getItem(KEY);}catch(e){}}
+  function show(){
+    var dark=choice==='dark'||(choice!=='light'&&device.matches),bar=document.getElementById('bar');
+    page.dataset.theme=dark?'dark':'light';
+    if(dark&&!bar){bar=document.createElement('meta');bar.id='bar';bar.name='theme-color';bar.content='#121513';document.head.appendChild(bar);}
+    if(!dark&&bar)bar.remove();
+    if(theme.changed)theme.changed();
+  }
+  var theme={
+    saved:function(){return choice==='light'||choice==='dark'?choice:'system';},
+    choose:function(now){choice=now;try{localStorage.setItem(KEY,now);}catch(e){}show();},
+    changed:null
+  };
+  device.addEventListener('change',show);
+  addEventListener('storage',function(e){if(e.key===KEY||e.key===null){read();show();}});
+  read();show();
+  return theme;
+})();
+</script>
+<style>
+:root{color-scheme:light;--page:#fff;--brand:#0B7A45;--brand-deep:#086237;--brand-text:#0B7A45;--ink:#131614;--muted:#646C67;--surface:#F3F4F2;--line:#E4E7E4;--frame:#131614}
+/* The app's dark palette (docs/BRAND.md). */
+:root[data-theme=dark]{color-scheme:dark;--page:#121513;--brand-text:#5CC08C;--ink:#EEF1EE;--muted:#A4ADA7;--surface:#262B28;--line:#313733;--frame:#313733}
+*{box-sizing:border-box;margin:0}
+body{font-family:Rubik,system-ui,sans-serif;background:var(--page);color:var(--ink);line-height:1.55;font-size:17px}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--ink);color:var(--page);padding:10px 14px;border-radius:10px;z-index:9}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--brand-text);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.logo{display:flex;gap:8px;align-items:center;font-weight:700;letter-spacing:-.03em;font-size:24px;text-decoration:none;color:var(--brand-text)}
+.logo img{height:30px;width:auto}
+[data-theme=dark] .logo .day,html:not([data-theme=dark]) .logo .night{display:none}
+nav .right{display:flex;align-items:center;gap:24px;font-size:15px;font-weight:500}
+nav .links{display:flex;gap:24px}
+nav .links a{text-decoration:none;color:var(--muted);padding:10px 0}
+nav .links a:hover{color:var(--ink)}
+.lang{border:1px solid var(--line);background:var(--page);color:var(--ink);font:inherit;padding:0 16px;min-height:44px;border-radius:12px;cursor:pointer}
+.lang:hover{background:var(--surface)}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+[dir=rtl] .kitchen img{object-position:right top}
+[lang=ar] h1,[lang=ar] h2,[lang=ar] h3,[lang=ar] .logo{letter-spacing:0;line-height:1.25}
+
+/* The spread: one large dish, then pairs, as on a restaurant's page in the app. */
+.spread{display:grid;gap:4px;height:clamp(300px,44vh,460px);grid-template-columns:2.4fr 1fr 1fr 1fr;grid-template-rows:1fr 1fr;background:var(--page)}
+.spread img{width:100%;height:100%;object-fit:cover;background:var(--surface);min-height:0}
+.spread img:first-child{grid-row:span 2}
+
+.hero{display:grid;grid-template-columns:1fr auto;gap:40px 72px;align-items:start;padding-top:44px;padding-bottom:104px}
+h1{font-size:clamp(42px,6.4vw,84px);margin-bottom:22px}
+.lead{font-size:19px;color:var(--muted);max-width:36em;margin-bottom:30px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:12px;font-weight:500;font-size:16px;text-decoration:none;border:1px solid var(--line);background:var(--page)}
+.btn:hover{background:var(--surface)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand-deep)}
+.scan{width:236px;margin-top:10px}
+.scan img{width:236px;height:236px;border:1px solid var(--line);border-radius:16px;padding:10px}
+/* Phones look for a dark code on a light background. */
+[data-theme=dark] .scan img{background:#fff;border-color:#fff}
+.scan p{font-size:15px;margin-top:14px;color:var(--muted)}
+.scan b{display:block;color:var(--ink);font-weight:500;font-size:17px}
+.seat{display:none}
+
+section{padding-bottom:112px}
+h2{font-size:clamp(32px,4.4vw,54px);margin-bottom:16px}
+.sub{color:var(--muted);max-width:38em;margin-bottom:40px}
+.sub a,.feature a,footer a{text-underline-offset:3px}
+
+.pair{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center}
+.pair figure{margin:0}
+figcaption{font-size:15px;color:var(--muted);margin-top:14px}
+.pair .kitchen img,.console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.device{border:9px solid var(--frame);border-radius:40px;overflow:hidden;background:var(--page)}
+
+.app{display:grid;grid-template-columns:330px 1fr;gap:88px;align-items:center}
+.app .device{height:690px}
+.live{position:relative}
+.live img{width:100%;height:100%;object-fit:cover;object-position:top}
+.live iframe{display:block;width:100%;height:100%;border:0}
+.live button{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);border:0;cursor:pointer;font:inherit;font-size:16px;font-weight:500;min-height:48px;padding:0 20px;border-radius:12px;background:var(--brand);color:#fff;white-space:nowrap}
+.live button:hover{background:var(--brand-deep)}
+.console img{height:auto}
+.console iframe{height:720px}
+.feature{padding:22px 0;border-bottom:1px solid var(--line)}
+.feature:last-child{border:0}
+.feature h3{font-size:21px;letter-spacing:-.02em;margin-bottom:6px}
+.feature p{color:var(--muted);max-width:36em}
+
+.built{border-top:1px solid var(--line);padding-top:40px;padding-bottom:40px;display:grid;grid-template-columns:1fr 1.6fr;gap:24px 72px}
+.built h2{font-size:28px}
+.built p{color:var(--muted);max-width:40em}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 32px}
+.theme{border:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-inline-start:auto}
+.theme legend{float:inline-start;padding:0;margin-inline-end:2px}
+.theme label{display:inline-flex;align-items:center;gap:7px;min-height:24px;cursor:pointer}
+.theme input{accent-color:var(--brand-text);width:16px;height:16px;margin:0}
+.theme input:checked+span{color:var(--ink)}
+@media (max-width:1000px){.app{gap:48px}.pair{grid-template-columns:240px 1fr;gap:28px}}
+@media (max-width:860px){
+  body{font-size:16px}.wrap{padding:0 20px}nav .links{display:none}
+  .spread{height:300px;grid-template-columns:1.7fr 1fr}
+  .spread img:nth-child(n+4){display:none}
+  .hero{grid-template-columns:1fr;padding-top:28px;padding-bottom:76px}
+  .lead{font-size:17px}.scan{display:none}.seat{display:inline-flex}.ctas .btn{flex:1 1 auto}
+  section{padding-bottom:80px}.sub{margin-bottom:28px}
+  .pair,.app,.built{grid-template-columns:1fr}
+  .pair .device,.app .device{max-width:330px;width:100%;margin:0 auto}
+  .kitchen img{height:250px;object-fit:cover;object-position:left top}
+  .console iframe{height:560px}
+  .theme{width:100%}.theme legend{width:100%}.theme label{min-height:44px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="./"><img class="day" src="img/mark.png" alt=""><img class="night" src="img/mark-dark.png" alt=""><span data-t="name">The Food Hall</span></a>
+    <div class="right">
+      <div class="links"><a href="#table" data-t="navTable">At the table</a><a href="#app" data-t="navApp">The app</a><a href="#console" data-t="navConsole">Console</a><a href="https://github.com/EyadOraby/tabkha_app">GitHub</a></div>
+      <button class="lang" type="button" id="lang" lang="ar">العربية</button>
+    </div>
+  </nav>
+</div>
+<main id="main">
+<div class="spread">
+  <img src="https://www.themealdb.com/images/media/meals/4er7mj1598733193.jpg" alt="Koshari" data-ta="d0">
+  <img src="https://www.themealdb.com/images/media/meals/g373701551450225.jpg/large" alt="Shakshuka" data-ta="d1">
+  <img src="https://www.themealdb.com/images/media/meals/x372ug1598733932.jpg/large" alt="Mulukhiyah" data-ta="d2">
+  <img src="https://www.themealdb.com/images/media/meals/wtsvxx1511296896.jpg/large" alt="Lasagne" data-ta="d3">
+  <img src="https://www.themealdb.com/images/media/meals/g046bb1663960946.jpg/large" alt="Sushi" data-ta="d4">
+  <img src="https://www.themealdb.com/images/media/meals/rg9ze01763479093.jpg/large" alt="Pad Thai" data-ta="d5">
+  <img src="https://www.themealdb.com/images/media/meals/c0gmo31766594751.jpg/large" alt="Apple cake" data-ta="d6">
+</div>
+<header class="wrap hero">
+  <div>
+    <h1 data-t="h1">Order dinner, or cook it yourself.</h1>
+    <p class="lead" data-t="lead">The Food Hall delivers from Cairo's kitchens, takes your order at the restaurant table, and has the recipe when you'd rather cook. In English and Arabic.</p>
+    <div class="ctas">
+      <a class="btn primary" data-app="app/?screen=home" href="app/?screen=home" data-t="ctaDemo">Open the live demo</a>
+      <a class="btn seat" data-app="app/?screen=table&amp;code=K7Q2MD" href="app/?screen=table&amp;code=K7Q2MD" data-t="ctaTable">Order from table 1</a>
+      <a class="btn" data-app="app/?screen=admin" href="app/?screen=admin" data-t="ctaConsole">Restaurant console</a>
+      <a class="btn" href="https://github.com/EyadOraby/tabkha_app/releases/download/android/tabkha.apk" data-t="ctaAndroid">Android app</a>
+    </div>
+  </div>
+  <a class="scan" data-app="app/?screen=table&amp;code=K7Q2MD" href="app/?screen=table&amp;code=K7Q2MD" style="text-decoration:none">
+    <img src="img/table-qr.svg" width="236" height="236" alt="QR code for table 1" data-ta="altQr">
+    <p><b data-t="scanTitle">Scan it with your phone</b> <span data-t="scan">You're at table 1 of Koshary El Tahrir, with the menu open.</span></p>
+  </a>
+</header>
+<section id="table"><div class="wrap">
+  <h2 data-t="tableTitle">Table 5 taps Send. The kitchen sees 5.</h2>
+  <p class="sub"><span data-t="tableSub">Diners scan the code on their table and order in the browser, with nothing to install. The kitchen gets the table's number, how long it has waited and what to cook. Codes change with every seating, so an old link can't send an order.</span></p>
+  <div class="pair">
+    <figure><div class="device"><img data-shot="table.jpg" src="img/table.jpg" width="780" height="1688" loading="lazy" alt="The table page: table 5 of Koshary El Tahrir, with its order waiting for the kitchen" data-ta="altTable"></div></figure>
+    <figure class="kitchen"><img data-shot="kitchen.jpg" src="img/kitchen.jpg" width="1600" height="700" loading="lazy" alt="The kitchen screen: a ticket for table 5 to accept and one for table 2 being prepared" data-ta="altKitchen"><figcaption><a data-app="app/?screen=table&amp;code=M9F3HE" href="app/?screen=table&amp;code=M9F3HE" data-t="openTable">Sit at table 5</a> <span data-t="or">or</span> <a data-app="app/?screen=kitchen" href="app/?screen=kitchen" data-t="openKitchen">open the kitchen screen</a></figcaption></figure>
+  </div>
+</div></section>
+<section id="app"><div class="wrap app">
+  <div class="device live" data-app="app/?screen=home" data-title="The Food Hall app"><img data-shot="phone.jpg" src="img/phone.jpg" loading="lazy" alt="The Food Hall app screenshot" data-ta="altPhone"><button type="button" data-t="tryHere">Try it live here</button></div>
+  <div>
+    <h2 data-t="appTitle">At home, too</h2>
+    <div class="feature"><h3 data-t="f1t">Delivery</h3><p data-t="f1">Search for a restaurant or a dish, fill a basket, and follow the order from the kitchen to your door.</p></div>
+    <div class="feature"><h3 data-t="f2t">Recipes</h3><p data-t="f2">Hundreds of recipes with ingredients and numbered steps. Your favourites stay on your device.</p></div>
+    <div class="feature"><h3 data-t="f3t">A menu anyone can scan</h3><p><span data-t="f3">One code for the door, the counter or a flyer opens the restaurant's menu, with photos and prices.</span> <a data-app="app/?screen=menu&amp;id=r1" href="app/?screen=menu&amp;id=r1" data-t="seeMenu">See one</a></p></div>
+  </div>
+</div></section>
+<section id="console"><div class="wrap">
+  <h2 data-t="consolesTitle">The restaurant's side</h2>
+  <p class="sub"><span data-t="consolesSub">Accept orders, edit dishes and prices, mark them sold out, and get a QR code for every table.</span> <a data-app="app/?screen=superadmin" href="app/?screen=superadmin" data-t="platformLink">The platform console</a> <span data-t="platformSub">approves restaurants and sees every order.</span></p>
+  <div class="console live" data-app="app/?screen=admin" data-title="The Food Hall restaurant console"><img data-shot="dashboard.jpg" src="img/dashboard.jpg" width="1600" height="1000" loading="lazy" alt="The Food Hall restaurant console screenshot" data-ta="altConsole"><button type="button" data-t="openHere">Open it live here</button></div>
+</div></section>
+</main>
+<div class="wrap">
+  <div class="built"><h2 data-t="techTitle">How it's built</h2><p data-t="techSub">One Flutter codebase for the web and Android. Riverpod holds the state, Hive keeps it on the device, and Firebase handles sign-in. Tests and CI run on every push, and every merge deploys this site.</p></div>
+  <footer><span data-t="by">The Food Hall by Eyad Oraby</span><span data-t="photos">Recipes and food photos from TheMealDB</span><a href="https://github.com/EyadOraby/tabkha_app" data-t="source">Source on GitHub</a>
+    <fieldset class="theme"><legend data-t="appearance">Appearance</legend>
+      <label><input type="radio" name="theme" value="system"><span data-t="automatic">Automatic</span></label>
+      <label><input type="radio" name="theme" value="light"><span data-t="light">Light</span></label>
+      <label><input type="radio" name="theme" value="dark"><span data-t="dark">Dark</span></label>
+    </fieldset></footer>
+</div>
+<script>
+var AR={
+  skip:'تخطَّ إلى المحتوى',name:'ساحة الطعام',navTable:'على الطاولة',navApp:'التطبيق',navConsole:'لوحة المطعم',
+  d0:'كشري',d1:'شكشوكة',d2:'ملوخية',d3:'لازانيا',d4:'سوشي',d5:'باد تاي',d6:'كيك التفاح',
+  h1:'اطلب العشاء، أو اطبخه بنفسك.',
+  lead:'ساحة الطعام توصّل لك من مطابخ القاهرة، وتأخذ طلبك وأنت على طاولة المطعم، وعندها الوصفة حين تفضّل الطبخ. بالعربية والإنجليزية.',
+  ctaDemo:'افتح العرض المباشر',ctaTable:'اطلب من طاولة 1',ctaConsole:'لوحة المطعم',ctaAndroid:'تطبيق Android',
+  scanTitle:'امسحه بهاتفك',scan:'أنت الآن على طاولة 1 في كشري التحرير، والقائمة مفتوحة.',
+  tableTitle:'طاولة 5 ترسل الطلب، والمطبخ يرى 5.',
+  tableSub:'يمسح الضيوف الكود الموجود على طاولتهم ويطلبون من المتصفح دون تثبيت أي شيء. يصل إلى المطبخ رقم الطاولة ومدة انتظارها والمطلوب طبخه. تتغير الأكواد مع كل جلسة، فلا يمكن لرابط قديم أن يرسل طلبًا.',
+  openTable:'اجلس على طاولة 5',or:'أو',openKitchen:'افتح شاشة المطبخ',
+  tryHere:'جرّبه هنا مباشرة',openHere:'افتحها هنا مباشرة',
+  appTitle:'وفي البيت أيضًا',
+  f1t:'التوصيل',f1:'ابحث عن مطعم أو طبق، واملأ سلتك، وتابع الطلب من المطبخ حتى باب البيت.',
+  f2t:'الوصفات',f2:'مئات الوصفات بالمكونات والخطوات المرقّمة. مفضّلتك تبقى على جهازك.',
+  f3t:'قائمة يمسحها أي شخص',f3:'كود واحد على الباب أو الكاشير أو في منشور يفتح قائمة المطعم بالصور والأسعار.',seeMenu:'شاهد مثالًا',
+  consolesTitle:'جانب المطعم',
+  consolesSub:'اقبل الطلبات، وعدّل الأطباق والأسعار، وعلّم ما نفد، واحصل على كود QR لكل طاولة.',platformLink:'لوحة المنصة',platformSub:'توافق على المطاعم وتتابع كل الطلبات.',
+  techTitle:'كيف بُني',
+  techSub:'كود Flutter واحد للويب وAndroid. يحمل Riverpod الحالة، ويحفظها Hive على الجهاز، ويتولى Firebase تسجيل الدخول. تعمل الاختبارات وCI مع كل دفع، وكل دمج ينشر هذا الموقع.',
+  by:'ساحة الطعام، من إياد عرابي',photos:'الوصفات وصور الطعام من TheMealDB',source:'الكود على GitHub',
+  appearance:'المظهر',automatic:'تلقائي',light:'فاتح',dark:'داكن',
+  altQr:'كود QR لطاولة 1',altTable:'صفحة الطاولة: طاولة 5 في كشري التحرير وطلبها في انتظار المطبخ',altKitchen:'شاشة المطبخ: طلب طاولة 5 للقبول وطلب طاولة 2 قيد التحضير',
+  altPhone:'لقطة من تطبيق ساحة الطعام',altConsole:'لقطة من لوحة المطعم في ساحة الطعام'
+};
+var KEY='tabkha-landing-lang';
+function appLink(path,lang){return lang==='ar'?path+'&lang=ar':path;}
+/* The app's pictures, in the page's language and in light or dark. */
+function shots(){
+  var html=document.documentElement,folder='img/'+(html.lang==='ar'?'ar/':'')+(html.dataset.theme==='dark'?'dark/':'');
+  document.querySelectorAll('[data-shot]').forEach(function(el){var src=folder+el.dataset.shot;if(el.getAttribute('src')!==src)el.src=src;});
+}
+function apply(lang){
+  var html=document.documentElement;
+  html.lang=lang;html.dir=lang==='ar'?'rtl':'ltr';
+  document.title=lang==='ar'?'ساحة الطعام':'The Food Hall';
+  document.querySelectorAll('[data-t]').forEach(function(el){
+    if(el.dataset.en===undefined)el.dataset.en=el.textContent;
+    el.textContent=lang==='ar'?(AR[el.dataset.t]||el.dataset.en):el.dataset.en;
+  });
+  document.querySelectorAll('[data-ta]').forEach(function(el){
+    if(el.dataset.en===undefined)el.dataset.en=el.alt;
+    el.alt=lang==='ar'?(AR[el.dataset.ta]||el.dataset.en):el.dataset.en;
+  });
+  shots();
+  document.querySelectorAll('a[data-app]').forEach(function(a){a.href=appLink(a.dataset.app,lang);});
+  var b=document.getElementById('lang');
+  b.textContent=lang==='ar'?'English':'العربية';b.lang=lang==='ar'?'en':'ar';
+  try{localStorage.setItem(KEY,lang);}catch(e){}
+}
+var lang=new URLSearchParams(location.search).get('lang');
+if(lang!=='ar'&&lang!=='en'){try{lang=localStorage.getItem(KEY);}catch(e){}}
+/* The first visit follows the device, like the app. */
+if(lang!=='ar'&&lang!=='en')lang=/^ar/i.test(navigator.language||'')?'ar':'en';
+apply(lang);
+function theme(){
+  shots();
+  document.querySelectorAll('.theme input').forEach(function(i){i.checked=i.value===foodHallTheme.saved();});
+}
+foodHallTheme.changed=theme;theme();
+document.querySelectorAll('.theme input').forEach(function(i){i.addEventListener('change',function(){foodHallTheme.choose(i.value);});});
+document.getElementById('lang').addEventListener('click',function(){lang=lang==='ar'?'en':'ar';apply(lang);});
+document.querySelectorAll('.live').forEach(function(box){
+  box.querySelector('button').addEventListener('click',function(){
+    var f=document.createElement('iframe');f.src=appLink(box.dataset.app,lang);f.title=box.dataset.title;
+    box.innerHTML='';box.appendChild(f);
+  });
+});
+</script>
+</body>
+</html>
