@@ -10,7 +10,12 @@
   const made = window.foodHallMade;
   const root = document.getElementById('first');
   const link = new URLSearchParams(location.search);
-  if (!made || !root || link.get('screen') !== 'table') return;
+  if (link.get('screen') !== 'table') return;
+  // Counted here, for a guest who doesn't wait for the app. Nobody reads the list in a build without a counter.
+  const count = (...what) => (window.siteCounts ??= []).push(what);
+  count('page', '/table');
+  count('click', 'table-menu');
+  if (!made || !root) return;
 
   const rid = link.get('r'), printed = link.get('t'), linkCode = link.get('code') ?? '';
   const live = rid !== null && !/^r\d+$/.test(rid);
@@ -182,6 +187,7 @@
   function put(m, n) {
     // The same limits as the app: 20 of a dish, 30 dishes.
     if (n > 20 || (n > 0 && !basket.get(m.id) && basket.size >= 30)) return;
+    if (n > 0 && !basket.get(m.id)) count('click', 'basket');
     n > 0 ? basket.set(m.id, n) : basket.delete(m.id);
     sending = trouble = false;
     control(m);

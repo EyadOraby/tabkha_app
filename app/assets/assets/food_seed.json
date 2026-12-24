@@ -2,7 +2,7 @@
  "restaurants": [
   {
    "id": "r1",
-   "name": "Koshary El Tahrir",
+   "name": "Koshary Shamandora",
    "cuisine": "Egyptian",
    "image": "https://www.themealdb.com/images/media/meals/4er7mj1598733193.jpg",
    "deliveryMinutes": 25,

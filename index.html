@@ -109,6 +109,7 @@ figcaption{font-size:15px;color:var(--muted);margin-top:14px}
 .built h2{font-size:28px}
 .built p{color:var(--muted);max-width:40em}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 32px}
+footer p{flex-basis:100%;margin:0;max-width:72ch;font-size:13px}
 .theme{border:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-inline-start:auto}
 .theme legend{float:inline-start;padding:0;margin-inline-end:2px}
 .theme label{display:inline-flex;align-items:center;gap:7px;min-height:24px;cursor:pointer}
@@ -164,14 +165,14 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
   </div>
   <a class="scan" data-app="app/?screen=table&amp;code=K7Q2MD" href="app/?screen=table&amp;code=K7Q2MD" style="text-decoration:none">
     <img src="img/table-qr.svg" width="236" height="236" alt="QR code for table 1" data-ta="altQr">
-    <p><b data-t="scanTitle">Scan it with your phone</b> <span data-t="scan">You're at table 1 of Koshary El Tahrir, with the menu open.</span></p>
+    <p><b data-t="scanTitle">Scan it with your phone</b> <span data-t="scan">You're at table 1 of Koshary Shamandora, with the menu open.</span></p>
   </a>
 </header>
 <section id="table"><div class="wrap">
   <h2 data-t="tableTitle">Table 5 taps Send. The kitchen sees 5.</h2>
   <p class="sub"><span data-t="tableSub">Diners scan the code on their table and order in the browser, with nothing to install. The kitchen gets the table's number, how long it has waited and what to cook. Codes change with every seating, so an old link can't send an order.</span></p>
   <div class="pair">
-    <figure><div class="device"><img data-shot="table.jpg" src="img/table.jpg" width="780" height="1688" loading="lazy" alt="The table page: table 5 of Koshary El Tahrir, with its order waiting for the kitchen" data-ta="altTable"></div></figure>
+    <figure><div class="device"><img data-shot="table.jpg" src="img/table.jpg" width="780" height="1688" loading="lazy" alt="The table page: table 5 of Koshary Shamandora, with its order waiting for the kitchen" data-ta="altTable"></div></figure>
     <figure class="kitchen"><img data-shot="kitchen.jpg" src="img/kitchen.jpg" width="1600" height="700" loading="lazy" alt="The kitchen screen: a ticket for table 5 to accept and one for table 2 being prepared" data-ta="altKitchen"><figcaption><a data-app="app/?screen=table&amp;code=M9F3HE" href="app/?screen=table&amp;code=M9F3HE" data-t="openTable">Sit at table 5</a> <span data-t="or">or</span> <a data-app="app/?screen=kitchen" href="app/?screen=kitchen" data-t="openKitchen">open the kitchen screen</a></figcaption></figure>
   </div>
 </div></section>
@@ -197,8 +198,10 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
       <label><input type="radio" name="theme" value="system"><span data-t="automatic">Automatic</span></label>
       <label><input type="radio" name="theme" value="light"><span data-t="light">Light</span></label>
       <label><input type="radio" name="theme" value="dark"><span data-t="dark">Dark</span></label>
-    </fieldset></footer>
+    </fieldset>
+    <p id="counted" data-t="counted" hidden>This site counts visits, clicks and errors to see what is useful. It uses no cookies and doesn't know who you are, and a browser that asks not to be tracked isn't counted. Daily totals are kept for up to 24 months.</p></footer>
 </div>
+<script src="counts.js" async data-site="foodhall" data-url="https://portfolio-alpha-sepia-82.vercel.app/api/count" data-at="https://eyadoraby.github.io/tabkha_app/" data-page="/"></script>
 <script>
 var AR={
   skip:'تخطَّ إلى المحتوى',name:'ساحة الطعام',navTable:'على الطاولة',navApp:'التطبيق',navConsole:'لوحة المطعم',
@@ -206,7 +209,7 @@ var AR={
   h1:'اطلب العشاء، أو اطبخه بنفسك.',
   lead:'ساحة الطعام توصّل لك من مطابخ القاهرة، وتأخذ طلبك وأنت على طاولة المطعم، وعندها الوصفة حين تفضّل الطبخ. بالعربية والإنجليزية.',
   ctaDemo:'افتح العرض المباشر',ctaTable:'اطلب من طاولة 1',ctaConsole:'لوحة المطعم',ctaAndroid:'تطبيق Android',
-  scanTitle:'امسحه بهاتفك',scan:'أنت الآن على طاولة 1 في كشري التحرير، والقائمة مفتوحة.',
+  scanTitle:'امسحه بهاتفك',scan:'أنت الآن على طاولة 1 في كشري شمندورة، والقائمة مفتوحة.',
   tableTitle:'طاولة 5 ترسل الطلب، والمطبخ يرى 5.',
   tableSub:'يمسح الضيوف الكود الموجود على طاولتهم ويطلبون من المتصفح دون تثبيت أي شيء. يصل إلى المطبخ رقم الطاولة ومدة انتظارها والمطلوب طبخه. تتغير الأكواد مع كل جلسة، فلا يمكن لرابط قديم أن يرسل طلبًا.',
   openTable:'اجلس على طاولة 5',or:'أو',openKitchen:'افتح شاشة المطبخ',
@@ -220,10 +223,13 @@ var AR={
   techTitle:'كيف بُني',
   techSub:'كود Flutter واحد للويب وAndroid. يحمل Riverpod الحالة، ويحفظها Hive على الجهاز، ويتولى Firebase تسجيل الدخول. تعمل الاختبارات وCI مع كل دفع، وكل دمج ينشر هذا الموقع.',
   by:'ساحة الطعام، من إياد عرابي',photos:'الوصفات وصور الطعام من TheMealDB',source:'الكود على GitHub',
+  counted:'يحسب هذا الموقع الزيارات والنقرات والأخطاء ليعرف ما المفيد. لا يستخدم ملفات تعريف الارتباط ولا يعرف من أنت، ولا يحسب أي متصفح يطلب عدم التتبع. تُحفظ مجاميع الأيام حتى 24 شهرًا.',
   appearance:'المظهر',automatic:'تلقائي',light:'فاتح',dark:'داكن',
-  altQr:'كود QR لطاولة 1',altTable:'صفحة الطاولة: طاولة 5 في كشري التحرير وطلبها في انتظار المطبخ',altKitchen:'شاشة المطبخ: طلب طاولة 5 للقبول وطلب طاولة 2 قيد التحضير',
+  altQr:'كود QR لطاولة 1',altTable:'صفحة الطاولة: طاولة 5 في كشري شمندورة وطلبها في انتظار المطبخ',altKitchen:'شاشة المطبخ: طلب طاولة 5 للقبول وطلب طاولة 2 قيد التحضير',
   altPhone:'لقطة من تطبيق ساحة الطعام',altConsole:'لقطة من لوحة المطعم في ساحة الطعام'
 };
+var counter=document.querySelector('script[data-site]');
+document.getElementById('counted').hidden=!(counter&&location.href.indexOf(counter.dataset.at)===0);
 var KEY='tabkha-landing-lang';
 function appLink(path,lang){return lang==='ar'?path+'&lang=ar':path;}
 /* The app's pictures, in the page's language and in light or dark. */
@@ -260,7 +266,7 @@ function theme(){
 }
 foodHallTheme.changed=theme;theme();
 document.querySelectorAll('.theme input').forEach(function(i){i.addEventListener('change',function(){foodHallTheme.choose(i.value);});});
-document.getElementById('lang').addEventListener('click',function(){lang=lang==='ar'?'en':'ar';apply(lang);});
+document.getElementById('lang').addEventListener('click',function(){lang=lang==='ar'?'en':'ar';(window.siteCounts=window.siteCounts||[]).push(['click','lang/'+lang]);apply(lang);});
 document.querySelectorAll('.live').forEach(function(box){
   box.querySelector('button').addEventListener('click',function(){
     var f=document.createElement('iframe');f.src=appLink(box.dataset.app,lang);f.title=box.dataset.title;
